@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 「选择 Skill」：从会话里的 agent 能用的 skill 里挑。
+ * dsh-jailbreak-workflow — 「选择 Skill」：从会话里的 agent 能用的 skill 里挑。
  *
  * 一行一个 skill：左边是勾选区（勾选框、名字、一句话说明），点它选上 / 取消；右边是来源小签和
  * 一只「眼睛」，点它看 SKILL.md（{@link SkillPreview}，那里也能直接选上）。可以勾好几个一起加，
@@ -7,7 +7,7 @@
  * 的出口（`onManual`），平时不占地方。
  * `single`：编辑一项时换它的 skill——点一行就选定、直接关掉。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/SkillPicker
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/SkillPicker
  */
 
 import { useEffect, useMemo, useState } from 'react'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例视图里改图：一份只在本地的编辑器（和模板编辑同一个状态机），不自动存。
+ * dsh-jailbreak-workflow — 实例视图里改图：一份只在本地的编辑器（和模板编辑同一个状态机），不自动存。
  *
  * 图的改动和状态的改动攒在同一条草稿栏里（「已改 x 处」），用户点「保存并通知模型」才一起交给 host。
  * 改到一半切走再回来接着改：改过的图按实例存在浏览器里，基线（planId）对不上就作废。
@@ -7,7 +7,7 @@
  * 检查和模板用同一套规则（`shared/validate.ts` 的四级）：顶栏的检查结果列全部，画布按它标卡片；
  * 挡保存的只有保存级、编译级，而且只在改过图时才挡（没改过就是建实例时那张，不该拦着改状态）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/app/useRunGraph
+ * @module @minglink/dsh-jailbreak-workflow/client/app/useRunGraph
  */
 
 import {
@@ -60,7 +60,7 @@ export interface RunGraph {
 }
 
 function storeKey(id: string): string {
-  return `workflow-lite.run-graph.${id}`
+  return `jailbreak-workflow.run-graph.${id}`
 }
 
 function readStored(id: string): { base: string; doc: WorkflowDocument } | null {

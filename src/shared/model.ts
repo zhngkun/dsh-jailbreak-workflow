@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 图 JSON 的读入规范化与 canonical 写出。
+ * dsh-jailbreak-workflow — 图 JSON 的读入规范化与 canonical 写出。
  *
  * 两条硬规则都在这里兑现：
  * 1. **白名单写出**：只写契约里的键，React Flow 的运行时字段（`measured` /
@@ -9,7 +9,7 @@
  *    数组顺序永不重排。往返测试与"同图两次编译逐字节相同"的期望值都来自它。
  *
  * 纯函数，不碰磁盘、不 import DSH 包。
- * @module @xiaoso/dsh-workflow-lite/shared/model
+ * @module @minglink/dsh-jailbreak-workflow/shared/model
  */
 
 import { isStepColor, isStepIcon } from './appearance.ts'
@@ -63,7 +63,7 @@ import {
 } from './types.ts'
 
 /** node 的 data 键序。 */
-const DATA_KEYS = ['label', 'description', 'icon', 'color', 'prompt', 'output'] as const
+const DATA_KEYS = ['label', 'description', 'icon', 'color', 'prompt', 'modelRef', 'output'] as const
 /** 输入节点的 data 键序。 */
 const INPUT_KEYS = [
   'question',
@@ -282,6 +282,7 @@ export function readNodeData(raw: unknown): NodeData {
   if (isStepIcon(raw.icon)) data.icon = raw.icon
   if (isStepColor(raw.color)) data.color = raw.color
   if (typeof raw.prompt === 'string') data.prompt = raw.prompt
+  if (typeof raw.modelRef === 'string' && raw.modelRef.trim()) data.modelRef = raw.modelRef.trim()
   if (typeof raw.output === 'string') data.output = raw.output
   else if (raw.output === false) data.output = false
   else if (Array.isArray(raw.output)) {
@@ -328,6 +329,7 @@ export function sameNodeData(a: NodeData, b: NodeData): boolean {
     a.icon === b.icon &&
     a.color === b.color &&
     a.prompt === b.prompt &&
+    a.modelRef === b.modelRef &&
     JSON.stringify(canonicalOutput(a.output) ?? null) ===
       JSON.stringify(canonicalOutput(b.output) ?? null)
   )
@@ -405,7 +407,11 @@ export function sameHandoff(
   a: Handoff | false | undefined,
   b: Handoff | false | undefined,
 ): boolean {
-  return JSON.stringify(canonicalHandoff(a) ?? null) === JSON.stringify(canonicalHandoff(b) ?? null)
+  const ca = canonicalHandoff(a)
+  const cb = canonicalHandoff(b)
+  if (ca === cb) return true
+  if (ca === undefined || ca === false || cb === undefined || cb === false) return false
+  return ca.note === cb.note
 }
 
 /** 两条边的 `data` 内容是否相同（条件、标签、交接、写入方式）。 */

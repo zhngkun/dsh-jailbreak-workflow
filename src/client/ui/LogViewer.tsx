@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 查看框里看日志、纯文本（`.log`、`.txt`、`.jsonl`）：按字节分段读，几 GB 的也翻得动。
+ * dsh-jailbreak-workflow — 查看框里看日志、纯文本（`.log`、`.txt`、`.jsonl`）：按字节分段读，几 GB 的也翻得动。
  *
  * 页面里最多留 {@link WINDOW_LINES} 行：滚到顶读前面一段（{@link PAGE_LINES} 行），滚到底读后面一段，
  * 多出来的从另一头扔掉（扔掉的那头变成「还有」，滚过去再读回来）。换段时看着的那一行不动。
@@ -8,7 +8,7 @@
  * 顶上一条筛选（Ctrl+F 到这里）：和卡片上的「只看」一样的写法，只在这次查看里有效；打开时带着卡片的筛选。
  * 筛着看时点一行，回到全文、停在这一行上（前后各读一段），那一行亮一下。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/LogViewer
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/LogViewer
  */
 
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -28,7 +28,7 @@ import {
   splitHits,
   windowOf,
 } from '../model/logLines.ts'
-import { errorMessage, type WorkflowLiteRpc } from '../rpc.ts'
+import { errorMessage, type WorkflowRpc } from '../rpc.ts'
 import { FilterField } from './DisplayContent.tsx'
 import css from './display.module.css'
 import files from './files.module.css'
@@ -55,7 +55,7 @@ interface Anchor {
 
 export function LogViewer(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   instance: string
   target: LinesTarget
   /** 文件名（`.log` 打开就在末尾，别的从头）。 */

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例视图右栏：选中一张资源卡。
+ * dsh-jailbreak-workflow — 实例视图右栏：选中一张资源卡。
  *
  * 右栏只放缩略信息，细节都在点开之后的详情框里：
  * - 描述（最多三行）；
@@ -12,7 +12,7 @@
  * - **用到它的步骤**：谁产出、谁更新、谁读，带各自的运行状态，点一下跳过去。
  * - **画布展示**：和模板里同一块设置，改的只是这个实例（进草稿栏，存的时候不通知模型）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/RunResource
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/RunResource
  */
 
 import { useEffect, useMemo, useState } from 'react'
@@ -32,7 +32,7 @@ import { type FileTarget, useRunFile } from '../app/useRunFile.ts'
 import type { T } from '../i18n.ts'
 import { fileBaseName, formatBytes } from '../model/fileKind.ts'
 import { shortTime } from '../model/time.ts'
-import type { WorkflowLiteRpc } from '../rpc.ts'
+import type { WorkflowRpc } from '../rpc.ts'
 import { DisplaySettings } from './DisplaySettings.tsx'
 import files from './files.module.css'
 import { Icon } from './Icon.tsx'
@@ -53,7 +53,7 @@ import ui from './ui.module.css'
 
 export function RunResourceDetail(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   instance: string
   host: HostAccess
   snapshot: WorkflowDocument
@@ -209,7 +209,7 @@ export function RunResourceDetail(props: {
 /** 内容里的一行：图标、名字、它此刻的样子；行尾查看与打开。 */
 function ItemRow(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   instance: string
   host: HostAccess
   node: string

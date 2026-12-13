@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流中心一行里的整体状态：小标本身就是按钮，点开挑一个新状态，再二次确认。
+ * dsh-jailbreak-workflow — 工作流中心一行里的整体状态：小标本身就是按钮，点开挑一个新状态，再二次确认。
  *
  * - 菜单列六种整体状态（和实例视图「整体」那一排同一套），每项一行名字、一行说明，当前的打勾；
  * - 挑了别的，菜单收起，确认卡挂在同一个小标上：「把实例状态改成『失败』？」，
@@ -12,7 +12,7 @@
  *
  * 动效（都只动 transform / opacity）：菜单从小标那一角展开、各项依次浮出，收起时淡出；状态真的变了小标弹一下。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HubRunStatus
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HubRunStatus
  */
 
 import { useEffect, useId, useRef, useState } from 'react'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例的图改了以后，运行状态跟着对齐的几处。
+ * dsh-jailbreak-workflow — 实例的图改了以后，运行状态跟着对齐的几处。
  *
  * - 新加的步骤补一项 `pending`；删掉的步骤（只能是没执行过的）去掉；
  * - 用户指定的下一步里去掉图里没有了的；
@@ -8,7 +8,7 @@
  *
  * 插件保存时把这些落到 YAML 上（保留注释），画布拿它预览改完的样子、提前挑出保存不了的问题。
  *
- * @module @xiaoso/dsh-workflow-lite/shared/runSync
+ * @module @minglink/dsh-jailbreak-workflow/shared/runSync
  */
 
 import type { RunGraphFacts, RunState } from './runState.ts'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 步骤卡的图标与颜色：图标库、色板，以及新步骤怎么挑一个不重样的。
+ * dsh-jailbreak-workflow — 步骤卡的图标与颜色：图标库、色板，以及新步骤怎么挑一个不重样的。
  *
  * 图标与颜色只是认路的记号，**不进计划**。存在步骤的 `data.icon` / `data.color` 里；没存的老步骤
  * 按 id 猜（`review`、`review-2` 都是审查的样子，猜不中就是通用的样子）。
@@ -7,7 +7,7 @@
  * 这里只有名字（host 与 client 都要用：校验、新建步骤时挑一个）；图标的笔画在 `client/ui/stepIcons.ts`。
  * 纯函数，不碰磁盘、不 import DSH 包。
  *
- * @module @xiaoso/dsh-workflow-lite/shared/appearance
+ * @module @minglink/dsh-jailbreak-workflow/shared/appearance
  */
 
 import type { NodeData, WorkflowNode } from './types.ts'

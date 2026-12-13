@@ -1,12 +1,12 @@
 /**
- * dsh-workflow-lite — 工作流下拉里的一行：点名字打开；改名、删除就在这一行上，不用先切过去。
+ * dsh-jailbreak-workflow — 工作流下拉里的一行：点名字打开；改名、删除就在这一行上，不用先切过去。
  *
  * - 「改名 / 删除」两个小按钮平时藏着，悬停或键盘移到这一行时浮在右端，和步骤数换着显示
  *   （同一个位置淡入淡出，名字不挪）；触屏没有悬停，一直显示。
  * - 改名在原行换成输入框，高度不变：回车或点开确认，Esc 取消。
  * - 删除的确认卡挂在这一行的删除按钮上（由下拉统一管，见 `WorkflowSwitcher`）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/WorkflowRow
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/WorkflowRow
  */
 
 import { useEffect, useRef } from 'react'

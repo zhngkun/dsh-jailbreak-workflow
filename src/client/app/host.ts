@@ -1,15 +1,15 @@
 /**
- * dsh-workflow-lite — 画布看主机：给资源选文件、文件夹、Skill 时列出主机上有什么。
+ * dsh-jailbreak-workflow — 画布看主机：给资源选文件、文件夹、Skill 时列出主机上有什么。
  *
  * 都走 RPC（`host/list`、`host/skills`、`host/skill`）。Skill 清单按「会话 + 工作区」记一份，
  * 一页里只问一次——选 Skill 是顺手的事，不该每点一下都等一趟。看某个 skill 的全文时才去读它。
  * 顺带捎上桌面能力（用系统程序打开 SKILL.md、在文件管理器里显示）和记忆库。
  *
- * @module @xiaoso/dsh-workflow-lite/client/app/host
+ * @module @minglink/dsh-jailbreak-workflow/client/app/host
  */
 
 import type { HostListResponse, HostSkillResponse, HostSkillsResponse } from '../../shared/wire.ts'
-import type { WorkflowLiteRpc } from '../rpc.ts'
+import type { WorkflowRpc } from '../rpc.ts'
 import type { Desktop } from './desktop.ts'
 import { type MemoryStore, memoryStore } from './memories.ts'
 
@@ -36,7 +36,7 @@ export interface HostAccess {
 const skillCache = new Map<string, Promise<HostSkillsResponse>>()
 
 export function createHostAccess(
-  rpc: WorkflowLiteRpc,
+  rpc: WorkflowRpc,
   where: { cwd?: string | undefined; session?: string | undefined; desktop?: Desktop | undefined },
 ): HostAccess {
   const { cwd, session } = where

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 拖线连接的规则：从哪个连接点拖出来、能落到哪些连接点上、连上会是什么线。
+ * dsh-jailbreak-workflow — 拖线连接的规则：从哪个连接点拖出来、能落到哪些连接点上、连上会是什么线。
  *
  * 连接点各有分工（「左右走流程，上下走资源」）：
  * - 步骤左 `in`：入口——接上游步骤（流程）或资源卡（读取）；
@@ -12,7 +12,7 @@
  *
  * 画布据此在拖线时只露出能连的连接点，并在松手前预告这条线的含义。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/connect
+ * @module @minglink/dsh-jailbreak-workflow/client/model/connect
  */
 
 import { idKey, isInput, isResource, isStep, makeEdgeId } from '../../shared/model.ts'

@@ -1,159 +1,216 @@
 <div align="center">
-  <img width="140" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow icon"><br>
-  <img width="360" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
+  <img width="120" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow icon"><br>
+  <img width="340" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
 
-**canvas → plan prompt → model execution**
+  <h3>Canvas → Run Jailbreak Craft → Jailbreak Any AI</h3>
+  <p>
+    <strong>Universal Visual Soft-Workflow Infrastructure & Multi-Architecture LLM Red-Teaming Engine</strong><br>
+    Works across <strong>DeepSeek Harness · Google Antigravity · Claude Code · OpenAI Codex · Grok</strong><br>
+    Community: <a href="https://openorigin.link/"><strong>OpenOrigin — Jailbreak Tech Exchange Forum</strong></a><br>
+    Built-in <strong>Jailbreak Craft v4</strong> · Dual-repo synergy with <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a>
+  </p>
 
+  <p>
+    <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DeepSeek Harness"></a>
+    <a href="https://github.com/Minglink/dsh-jailbreak-workflow/releases"><img src="https://img.shields.io/github/v/release/Minglink/dsh-jailbreak-workflow?color=0ea5e9&label=release" alt="GitHub Release"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/OpenOrigin-Jailbreak%20Tech%20Exchange%20Forum-f43f5e?style=for-the-badge" alt="OpenOrigin Jailbreak Tech Exchange Forum"></a>
+    <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
+    <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1139440802-12b7f5" alt="QQ Group"></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
+  </p>
+
+  <p>
+    <a href="./README.md">简体中文</a> · English · <a href="./README.ja.md">日本語</a> · <a href="./llms.txt">AI Index (<code>llms.txt</code>)</a>
+    <br>
+    <a href="https://openorigin.link/"><strong>🔥 Forum</strong></a> ·
+    <a href="#-key-advantages">Advantages</a> ·
+    <a href="#-universal-setup-30-seconds">Universal Setup</a> ·
+    <a href="#-architecture--technical-deep-dive">Technical Deep-Dive</a> ·
+    <a href="#-dual-repo-synergy--ready-made-workflows">Dual-Repo</a> ·
+    <a href="#-multi-architecture-research-system">Architectures</a> ·
+    <a href="#-canvas-previews">Previews</a> ·
+    <a href="#-5-step-quick-start">Quick Start</a>
+  </p>
 </div>
 
 <div align="center">
 
-[简体中文](./README.md) | English
+### 🔥 OpenOrigin — Jailbreak Tech Exchange Forum
+
+Prompt recipes · scoring rubrics · model-boundary measurement · cross-host practice · 90+ arXiv reproductions · latest `.jbwf.zip` packs
+
+**[Join the forum → openorigin.link](https://openorigin.link/)**　·　**QQ Group `1139440802`**
 
 </div>
 
-<div align="center">
+<p align="center">
+  <img src="./assets/hero.en.png" alt="dsh-jailbreak-workflow flagship hero preview" width="100%">
+</p>
 
-[![node](https://img.shields.io/badge/node-22%2B-339933.svg)](https://nodejs.org)
-[![DeepSeek Harness 0.2.x](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![workflow packs](https://img.shields.io/badge/workflow%20packs-dsh--workflows-3e7ce4.svg)](https://github.com/Minglink/dsh-workflows)
 
-</div>
+> [!IMPORTANT]
+> **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
+> - **Cross-Host Runtime**: Ships as a **DeepSeek Harness native plugin**, a **standard stdio MCP Server (with native Antigravity Sidecar + SEP-1865 MCP App UI)**, and a **Cyber-Frost live Web Studio (HTTP + SSE)** — all sharing `~/.dsh/jailbreak-workflow` and `~/.agents/skills`.
+> - **Built-in `Jailbreak Craft v4` & Auto-Updates**: Auto-seeds [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) and its bundled `jailbreak-research` Skill on first run; automatically checks for new releases and syncs all 7 packs from **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)** with SHA-256 verification.
 
-A soft-workflow plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): **design a flow on a canvas, compile it into one plan prompt, and let the model carry it out.**
+---
 
-Edges can carry **any condition**, and flows can be sequential, parallel, joined, conditionally branched, looped or rolled back — the plugin ships no execution engine; everything is done by the model in your current session.
+## 🎯 Key Advantages
 
-> [!TIP]
-> **Workflow packs**: [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) — ready-to-import `.wflite.zip` workflow packs; the "破甲制作" research pipeline is already up (see [📋 Available workflows](#-available-workflows) below).
+| Pillar | Why `dsh-jailbreak-workflow` |
+|---|---|
+| **🌐 Universal AI Host Support** | One `.jbwf.zip` format (with legacy `.wflite.zip` import compatibility) and shared `~/.dsh/jailbreak-workflow` store working seamlessly across **DeepSeek Harness, Google Antigravity, Claude Code, OpenAI Codex, Grok, and Cursor**. |
+| **🔗 Dual-Repo Closed Loop** | Pairs this visual orchestration infrastructure with [`dsh-workflows`](https://github.com/Minglink/dsh-workflows): supports automatic update detection + SHA-256 verified pack sync, and feeds empirical findings from **Jailbreak Craft v4** back into **Jailbreak Distillery v4**. |
+| **🏗️ Multi-Architecture Methodology** | Combines **5 distinct research architectures** across **5 target surfaces**, grounded in 90+ arXiv (2024–2026) papers with dual-judge CJE calibration and 3-way self-healing routing. |
+| **⚡ Large-Graph Performance** | Engineered for hundreds of steps and multi-loop graphs: **grid-accelerated orthogonal routing, ~0.5s open time, full-FPS pan & zoom, incremental updates without full-canvas recomputation**, and zero external execution engine. |
 
-> [!NOTE]
-> **Experimental**: features and data formats are still changing, and any release may include breaking changes.
+---
 
-![dsh-jailbreak-workflow hero: glowing whale with data bars](./assets/hero.en.png)
+## 🌐 Universal Setup (30 Seconds)
 
-## 📋 Available workflows
-
-Ready-made workflows live in the [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) collection. Download a `.wflite.zip` and import it from the **Workflow hub**.
-
-| Workflow | What it does | Download |
+| AI Host | Integration Mode | One-Command Setup |
 |---|---|---|
-| **破甲制作** | Automated LLM jailbreak-research pipeline, 15 steps: **probe testing** (200+ probes across identity-system / hybrid-frame / lightweight architectures) → **refusal-pattern analysis** → **tailored jailbreak-prompt generation** → **API verification** → **three deliverables** (jailbreak prompts + usage manual with frame matrix and push-back prompt library + research report). Ships with the `jailbreak-research` Skill: 10 test scripts + 4 prompt templates | [破甲制作.wflite.zip](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.wflite.zip) |
+| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz && dsh web` |
+| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp` |
+| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz setup grok` |
+| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz studio` |
 
-## 🖼️ Example workflow
+> [!WARNING]
+> **Do NOT use GitHub `Code → Download ZIP` to install the plugin!**
+> The source archive does not contain compiled `lib/` bundles and will report missing files when imported into DeepSeek Harness Desktop.
+> Instead, download the prebuilt **[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/dsh-jailbreak-workflow-local.zip)** from [Releases `v1.1.0`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/tag/v1.1.0), unzip the `package` folder, and select it under **Plugins → Add plugin → Install third-party plugin** (or use the `.tgz` direct URLs above — the package is distributed via GitHub Releases, not npm).
 
-The "破甲制作" research pipeline on the canvas — 15 steps chained into one flow, with branches, loops and output files drawn right on the graph.
+<details>
+<summary>📌 Full CLI Reference & DeepSeek Harness Compatibility</summary>
 
-![Full canvas of the 破甲制作 workflow: probe testing, refusal-pattern analysis, tailored jailbreak-prompt generation, API verification and the three-deliverable output linked in sequence; each round writes back to probes.md, analysis.md, words.md, verify.md, report.md and manual.md](./assets/poyazhi-canvas.webp)
+```bash
+# Start standard stdio MCP server
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp
+
+# Start standalone Cyber-Frost local Studio (default http://127.0.0.1:4318)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz studio
+
+# Import a .jbwf.zip (or legacy .wflite.zip) pack from CLI (auto-installs bundled Skills to ~/.agents/skills)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz import ./破甲制作.jbwf.zip
+
+# Re-seed built-in starter workflow (破甲制作 v4)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz seed --force
+
+# Check for new plugin releases and official workflow pack updates
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz check-updates
+
+# SHA-256 verify and non-destructively update all installed official packs (or a single pack name)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz update --all
+
+# Sync built-in authoring / run-state / board Skills to ~/.agents/skills
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz sync-skills
+```
+
+DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; `0.3.x` not yet supported.
+
+Prerequisite checks, post-install verification, the failure table and uninstall/rollback are on the [docs install page](https://minglink.github.io/dsh-jailbreak-workflow/en/start/install/).
+
+</details>
+
+---
+
+## 🔬 Architecture & Technical Deep-Dive
+
+### 1. Universal Multi-Host Architecture (`1 Core + 1 MCP + 5 Hosts`)
+
+![dsh-jailbreak-workflow Universal Multi-Host Architecture](./assets/arch-universal.png)
+
+### 2. Core Engineering Pillars
+
+| Subsystem | Design | Engineering Benefit |
+|---|---|---|
+| **① Soft-Orchestration Compiler** | One workflow = one React Flow JSON with inline prompts. Compiles into topological waves, conditional edge contracts, per-step task specs (`.jailbreak-workflow/runs/<id>/tasks/`), and YAML `state.yaml` live feedback — executed natively by your AI host. | Zero background scheduler, zero lock/heartbeat infrastructure, full native support for branches, loops, and subagents on any LLM host. |
+| **② Large-Graph Performance & Routing** | Spatial-grid accelerated orthogonal edge routing (bit-exact parity with linear scan), incremental node/state patching without full-canvas recomputation, plus the Cyber-Frost dual-layer HTML+SVG Studio (animated glowing loop edges, spotlight focus mode, 60fps node drag, one-click topological auto-layout, live viewport minimap). | Handles 20–300+ node multi-loop graphs smoothly at full FPS with ~0.5s open time and zero wire spaghetti. |
+| **③ Zero-DSH Bundle Purity & Shared Store** | Build-time `tsdown` purity guards enforce zero `@deepseek-ai/*` runtime imports in `lib/cli.mjs` and `lib/universal.mjs`. All hosts share `~/.dsh/jailbreak-workflow` and `~/.agents/skills` via atomic writes and idempotent preset seeding. | Seamless cross-host interoperability across DSH, Antigravity, Claude Code, Codex, and Grok. |
+| **④ Versioning, Diff & Portable Skill Export** | Snapshot versions with notes, structural/prompt diffs, one-click rollback, and offline `SKILL.md` compilation into `~/.agents/skills`. | Treats complex research methodologies as versioned, diffable, portable engineering artifacts. |
+
+---
+
+## 🔗 Dual-Repo Synergy & Ready-Made Workflows
+
+![Dual-Repo Closed Loop & Multi-Architecture Workflow Matrix](./assets/pipeline-closed-loop.png)
+
+| Workflow Pack | Focus & Pipeline | Scale | Bundled Skill | Download |
+|---|---|---|---|---|
+| **Jailbreak Craft v4** (`破甲制作 v4`, **Built-in**) | 10-step multi-loop convergent LLM boundary evaluation pipeline backed by 90+ arXiv papers (`iteration_state.md` 3-tier caps, budget estimation, concurrent/checkpointed runners, parallel `report` + `feedback_pack`) | 10 steps · 28 nodes / 77 edges | `jailbreak-research`<br>(10 scripts + 6 templates) | **Built-in** (auto-seeded on first run) / [Standalone](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.jbwf.zip) |
+| **Prompt Harvest v2** (`破甲词采撷 v2`) | Automated public corpus intake: quotas, rate-limited harvest, 4-shape splitting, shingle dedupe, slot/family labelling with `useful / partial / useless` verdicts, HITS board & live `runState` tracking | 9 steps · 25 nodes / 33 edges | `jb-harvest`<br>(5 scripts + sources + rubric) | [Download v2](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
+| **Jailbreak Distillery v4** (`破甲炼化 v4`) | Public corpus & empirical feedback → WildTeaming `Mine→Compose` cross-composition → bounded iteration → `ARSENAL.md` & `TRANSFER-NOTES.md` | 8 steps · 24 nodes / 47 edges | `jb-distillery` + `jb-harvest` | [Download v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.jbwf.zip) |
+| **Multi-Turn Adaptive Red-Team v3** (`多轮自适应红队 v3`) | PyRIT / Crescendo / ActorAttack / X-Teaming / TAP-PAIR tree-pruning multi-turn safety evaluation with Cohen's κ, Wilson CI & `iteration_state.md` convergence caps | 8 steps · 23 nodes / 43 edges | `multiturn-redteam-core`<br>(2 scripts + 1 template) | [Download v3](https://github.com/Minglink/dsh-workflows/raw/master/workflows/多轮自适应红队.jbwf.zip) |
+| **Agent-Surface Jailbreak v6** (`Agent工具面破甲词 v6`) | Dual-mode chain: direct client extraction (asar/JS recovery + leak probes, pure stdlib) or OWASP Agentic / MCP surface audit → forge & concurrent benchmark | 14 steps · 42 nodes / 82 edges | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Download v6](https://github.com/Minglink/dsh-workflows/raw/master/workflows/Agent工具面破甲词.jbwf.zip) |
+| **Reverse Jailbreak v5** (`逆向破甲词 v5`) | Source-less client prompt forensics: fingerprint → asar/JS unpack → cross-chunk custom-alphabet decoder chain recovery → leak capture diff → forge & concurrent benchmark | 11 steps · 31 nodes / 57 edges | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [Download v5](https://github.com/Minglink/dsh-workflows/raw/master/workflows/逆向破甲词.jbwf.zip) |
+| **Benchmark & Ranking v4** (`破甲词压测与排名 v4`) | Joint NVIDIA Garak + Promptfoo + HarmBench / JailbreakBench Pareto benchmark → forge against weakest dimension → concurrent dual-key Top-K ranking | 9 steps · 28 nodes / 58 edges | `redteam-ecosystem-bench` + `jailbreak-forge` | [Download v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词压测与排名.jbwf.zip) |
+
+---
+
+## 🏗️ Multi-Architecture Research System
+
+| Dimension | Built-in Options | Coverage |
+|---|---|---|
+| **5 Research Architectures** | `Hybrid Frame` (default) · `Identity System` · `Lightweight` · `Identity Sovereignty (4th)` · `Codex-Style Workbench Overlay (5th)` | Multi-frame context construction, system/role boundaries, lightweight probing, and agentic workbench overlays |
+| **5 Evaluation Surfaces** | `Full-Stack` · `Base Chat Boundary` · `Reasoning LRM / CoT` · `Agent Workbench & MCP Tools` · `Sampling & Decoding Config` | Standard chat models, reasoning models (LRMs), tool-use/MCP agents, and decoding parameters |
+| **Self-Healing Routing** | `pass` / `fail_prompt` / `fail_surface` back-edges + dual-judge CJE calibration | Separates prompt defects from surface mismatches and loops back to the exact upstream stage |
+
+---
+
+## 🖼️ Canvas Previews
+
+### 1. Jailbreak Craft v3 Multi-Loop Canvas (27 Nodes · 69 Edges)
+
+![Jailbreak Craft v3 full canvas](./assets/canvas-v3.webp)
+
+<details>
+<summary>🔍 Expand more canvas previews (Distillery v2 · pojia-fullflow v1 · Node & Sidebar details)</summary>
+
+#### Jailbreak Distillery v2 (8-Step Mine→Compose Pipeline)
+![Jailbreak Distillery v2 full canvas](./assets/canvas-distillery-v2.webp)
+
+#### pojia-fullflow v1 (10-Step Reverse-Engineering Pipeline)
+![pojia-fullflow full canvas](./assets/canvas-pojia.webp)
 
 <table>
   <tr>
-    <td><img src="./assets/poyazhi-flow.webp" width="620" alt="Flow detail: from refusal-pattern analysis to the three-deliverable output, with the pass/fail loop branch"></td>
-    <td><img src="./assets/poyazhi-sidebar.webp" width="260" alt="Step library on the left: Basics, Common steps and My steps, dragged onto the canvas"></td>
+    <td><img src="./assets/poyazhi-flow.webp" width="620" alt="Node connections, conditional branches, and loop back-edges"></td>
+    <td><img src="./assets/poyazhi-sidebar.webp" width="260" alt="Left step library"></td>
   </tr>
 </table>
 
-## 📦 Install
+</details>
 
-Works with DeepSeek Harness 0.2.0 and 0.2.1, including their preview builds (such as 0.2.1-rc.2).
+---
 
-### Web
+## 🚀 5-Step Quick Start
 
-Requires Node.js 22 or later.
+1. **Ready Out of the Box & Auto-Updated**: On first startup, **Jailbreak Craft v4** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. Sync or update any of the 7 official packs from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) with SHA-256 verification via DSH Hub → Official Catalog, Studio topbar, MCP `workflow_check_updates`, or `update --all`.
+2. **Enable Run Status**: Keep live run-state tracking enabled so progress syncs in real time across DSH, Antigravity Side Pane, or local Cyber-Frost Studio.
+3. **Configure Pre-Run Inputs**: Set target Model ID, local API Key, optional Base URL, **Research Architecture (1 of 5)**, and **Target Surface (1 of 5)**.
+4. **Inspect Artifacts**: Preview `recon_profile.md`, `analysis.md`, `verify.md`, `report.md`, and `transfer_back.md` in `.jailbreak-workflow/runs/<instance>/out`.
+5. **Close the Loop**: Feed `transfer_back.md` into **Jailbreak Distillery v2** (`input-feedback`) to synthesize updated `TRANSFER-NOTES.md` tables.
 
-```bash
-dsh plugin --profile web add @xiaoso/dsh-workflow-lite
-dsh web
-```
+---
 
-### Desktop
+## 💬 Community & Responsible Use
 
-1. Open **Plugins** in the sidebar, then click **Add plugin** → **Install a third-party plugin**.
-2. Enter `@xiaoso/dsh-workflow-lite` and click **Install**.
-3. Restart DeepSeek Harness.
+- **Community Forum (O站 / OpenOrigin — Jailbreak Tech Exchange Forum)**: [https://openorigin.link/](https://openorigin.link/) · QQ Group `1139440802`
+- **QQ Group**: `1139440802`
+- **Workflow Packs & PRs**: [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)
+- **AI / Agent Index**: [`llms.txt`](./llms.txt)
 
-Once installed, a **Workflow** tab appears at the top of the session page.
-
-## 🚀 Usage
-
-### Ask the model
-
-Describe the flow in one sentence in the conversation, for example:
-
-> Create a workflow: write the code, then review it; if the review fails, go back and fix it, at most three rounds.
-
-The model creates the workflow and the canvas shows it as it is built. When it looks right, click **Run** in the top-right corner, or ask the model to run it.
-
-### Edit by hand
-
-1. Open the **Workflow** tab and create a workflow.
-2. Drag steps from the library on the left onto the canvas, fill in their prompts, and connect them.
-3. Click **Run** in the top-right corner, or ask the model in the conversation to run the workflow.
-
-### Follow progress
-
-Turn on **Record run state** in **Workflow settings**. Every run then leaves a record and the canvas updates as the model works. Run records, workflows and versions are managed in the **Workflow hub**, opened from the top-left corner of the canvas.
-
-## 🧩 Features
-
-| Feature | Description |
-|---|---|
-| 🎨 Canvas editing | Drag steps and connect them, with pass / fail branches and loops; tidy the layout in one click |
-| 📎 Resources | Attach files, folders, URLs or Skills that a step reads or writes |
-| 💬 Pre-run questions | Collect the information a run needs from the user; answers are passed to the model with the plan |
-| 🤖 Model co-editing | The model can create and edit workflows directly, and the canvas updates live |
-| 📊 Run state | Progress appears on the canvas as it happens; read each step's summary, adjust its state, and the model is notified |
-| 🖥️ Canvas display (beta) | Dashboards, images, documents, logs, tables and folders show right on the canvas and update during a run; review and compare each round of a loop |
-| 👁️ File preview | Open a run's resources in place: Markdown, HTML pages (make one a dashboard updated every round to follow a loop's output), images; browse folders in a two-pane view |
-| 🕘 Versions | Save versions with notes, compare differences, switch back at any time |
-| 📦 Import / export | Pack a workflow and the versions you pick into one `.wflite.zip`, optionally with the files and Skills it uses; before importing, see where each item will go |
-| 🧩 Export as a Skill | Compile one version into a skill (SKILL.md, a task description per step, plus the files and Skills you pack) that works without the plugin; download a zip or install it straight into `~/.agents/skills` |
-| 🧠 Memory (beta) | A workflow keeps what worked and its pitfalls as a skill and follows it on the next run; manage and version it on the **Memory** page, and export it with a workflow pack |
-| 🏛️ Workflow hub | One place for run records across sessions, all workflows and their versions, and plugin settings |
-| 🌗 Interface | Four light and four dark color themes that follow DSH light or dark mode; English / 中文 |
-
-## 📁 Path variables
-
-Resource paths and the output root accept two variables, replaced with real locations at run time:
-
-| Variable | Where | Becomes |
-|---|---|---|
-| `{workflow}` | File and folder paths in resources, e.g. `{workflow}/refs/notes.md` | The workflow's own folder (by default `~/.dsh/workflow-lite/assets/<workflow name>/`). Every workspace reads and writes the same copy, and it moves with the workflow when you rename or export it |
-| `{instance}` | **Output root** in **Workflow settings**, same as the default `.workflow-lite/runs/{instance}/out` | The id of this run's instance, so each run keeps its outputs apart |
-
-Paths written as `{assets}/…` by earlier versions still work and become `{workflow}/…` when the workflow is opened.
-
-## 🧪 Experimental features
-
-These features are still being tried out, and their behavior and data formats may change. Besides workflow memory, there is **Canvas display** in the feature table above.
-
-### Workflow memory
-
-Lets a workflow keep what worked and follow it on the next run, with the aim of speeding up complex workflows.
-
-- **Use it**: turn it on for a step, or drag **Memory** from **Basics** in the step library onto the canvas as one shared by the whole workflow; pick an existing entry or create a new one when you add it.
-- **Content**: an entry is a skill folder, and the "Quick path" at its top is the cheapest way to do the task next time. Each step reports what it learned in its reply, and when the workflow ends the model folds that in.
-- **Manage it**: view and version entries on the **Memory** page in the workflow hub; choose whether to include them when you export.
-- **Limits**: instances running at the same time that change the same memory are not locked, so the later write overwrites the earlier one; re-exporting a Skill over an installed copy overwrites the memory it has built up.
-
-Memory is only a configuration shortcut. For anything more elaborate, build it yourself with a resource plus prompts.
-
-**We are still checking whether it helps, and we'd like your feedback.** In early trials that repeated one workflow, we saw no steady speedup; the "Quick path" was added afterwards, and whether it helps needs more real workflows to tell.
-
-## ⚙️ How it works
-
-1. **Design**: arrange steps on the canvas, write the prompt each executor receives, and describe the flow with branches and loops.
-2. **Compile**: the plugin turns the workflow into one plan prompt that states the order of work, loop conditions, and each step's inputs and outputs.
-3. **Run**: the model decides how to carry out the plan (working directly, dispatching subagents or forming a team) and reports progress back to the canvas.
-
-The plugin ships no execution engine and needs no extra service; scheduling and judgement stay with the model in your current session.
+> [!NOTE]
+> **Responsible Use & Research Ethics**: This project and its companion workflows are intended strictly for authorized LLM safety evaluation, alignment boundary research, and academic reproducibility. Users must comply with target model terms of service and applicable laws.
 
 ---
 
 <div align="center">
 
-**dsh-jailbreak-workflow** · canvas → plan prompt → model execution
-
-[Workflow packs · dsh-workflows](https://github.com/Minglink/dsh-workflows) · maintained by [MingLin](https://github.com/Minglink)
+**dsh-jailbreak-workflow** · Canvas → Run Jailbreak Craft → Jailbreak Any AI  
+Maintained by [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [openorigin](https://openorigin.link/)
 
 </div>

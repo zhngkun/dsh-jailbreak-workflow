@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例里的文件：给画布看一眼（资源面板与查看框）。
+ * dsh-jailbreak-workflow — 实例里的文件：给画布看一眼（资源面板与查看框）。
  *
  * 只读、只认这个实例名下的文件：要么是快照里某个资源的文件项，要么是落在实例工作区里的相对路径
  * （模型在状态文件 `outputs` 里写的那些）。随手传进来的工作区外路径一律拒绝——这条路由不是通用的读文件口子。
@@ -7,7 +7,7 @@
  * 读多少：小文本整份回去（`RUN_FILE_TEXT_MAX`，HTML 另按 `RUN_FILE_HTML_MAX` 放宽），大了只回元信息
  * 让前端说"太大了"；前 8 KB 里有 NUL 字节就当二进制。
  *
- * @module @xiaoso/dsh-workflow-lite/host/runs/files
+ * @module @minglink/dsh-jailbreak-workflow/host/runs/files
  */
 
 import { lstat, open, readdir, readFile, realpath, stat } from 'node:fs/promises'

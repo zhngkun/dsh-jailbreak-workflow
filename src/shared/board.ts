@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 看板（画布上展示的 HTML）和插件之间的约定：主题变量、卡片模式、主题变了的通知。
+ * dsh-jailbreak-workflow — 看板（画布上展示的 HTML）和插件之间的约定：主题变量、卡片模式、主题变了的通知。
  *
  * 看板是模型写的一个自包含 HTML，显示在资源卡的沙箱框里，也会在查看框、浏览器里单独打开。插件往框里注入两样东西：
  * - **主题变量**：当前画布主题写成 `--board-*`（{@link BOARD_TOKENS}），设在 `<html>` 的内联样式上，
@@ -9,7 +9,7 @@
  * 这里的变量名、属性、事件名是对模型公开的接口（skill `workflow-board` 和编译出的任务描述都照它写），
  * 改名会让已经写好的看板失去主题，只能加、不能改。
  *
- * @module @xiaoso/dsh-workflow-lite/shared/board
+ * @module @minglink/dsh-jailbreak-workflow/shared/board
  */
 
 /** 教模型写看板的按需 skill。 */

@@ -1,12 +1,12 @@
 /**
- * dsh-workflow-lite — 导出成 skill 前浏览整个包：预览时把编好的包摆进暂存区，前端像看文件夹一样看它。
+ * dsh-jailbreak-workflow — 导出成 skill 前浏览整个包：预览时把编好的包摆进暂存区，前端像看文件夹一样看它。
  *
  * 暂存目录 `<dataDir>/.pack/<token>/` 里：`skill/` 是包本身（和装到本机的那份一样），`body.md` 是 SKILL.md 的正文。
  * SKILL.md 的头部是前端现填的：看它之前带上 `meta`，按它重写 `skill/SKILL.md`。
  * 读文件、列目录、读图都走实例文件夹浏览的那几样（`runs/files.ts`），同样只许往下走、软链指出去的不认。
  * 用完前端 `pack/discard`；没删的跟着暂存区一天后清掉。
  *
- * @module @xiaoso/dsh-workflow-lite/host/pack/skillBrowse
+ * @module @minglink/dsh-jailbreak-workflow/host/pack/skillBrowse
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'

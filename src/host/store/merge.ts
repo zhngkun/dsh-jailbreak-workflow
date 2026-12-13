@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 字段级合并（文件级冲突，字段级合并）。
+ * dsh-jailbreak-workflow — 字段级合并（文件级冲突，字段级合并）。
  *
  * 合并单位 = **`node.id` 与 `edge.id`**（大小写不敏感，与图内身份一致）。只有两种情况算冲突：
  * 1. **同一个 node 的 `data` 双方都改过**（各改成不一样的）；
@@ -11,7 +11,7 @@
  *
  * 冲突时输出文档以**本地为准**（"保留我的"）；调用方若要"用磁盘的"，直接重新加载就是了。
  * 纯函数：不碰磁盘、不改入参、不 import DSH 包。
- * @module @xiaoso/dsh-workflow-lite/host/store/merge
+ * @module @minglink/dsh-jailbreak-workflow/host/store/merge
  */
 
 import {

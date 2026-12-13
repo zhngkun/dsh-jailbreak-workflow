@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 截图管线的"自备环境"：一个临时 profile + 一个随机端口的实例。
+ * dsh-jailbreak-workflow — 截图管线的"自备环境"：一个临时 profile + 一个随机端口的实例。
  *
  * 三条要求：**跨平台、幂等、不写死端口**。
  * 接线照 `dsh-bash-plus/tests/support/harness/support.ts` 的先例：
@@ -28,7 +28,7 @@ export function dshHome() {
   return process.env.DSH_HOME ?? join(homedir(), '.dsh')
 }
 /** 截图专用 profile 名。 */
-export const SHOTS_PROFILE = 'workflow-lite-shots'
+export const SHOTS_PROFILE = 'jailbreak-workflow-shots'
 /**
  * dsh 可执行文件；`DSH_BIN` 可覆盖。理由同 {@link dshHome}。
  * @returns {string} 可执行名。
@@ -40,11 +40,11 @@ export function dshBin() {
 export const MOCK_KEY_ENV = 'MOCK_LLM_KEY'
 const MOCK_KEY = 'mock-key'
 
-/** 这个 profile 要装的 bundles（与 `workflow-lite-dev` 对齐，够出封面用）。 */
+/** 这个 profile 要装的 bundles（与 `jailbreak-workflow-dev` 对齐，够出封面用）。 */
 export const SHOTS_BUNDLES = [
   '@deepseek-ai/dsh-base',
   '@deepseek-ai/dsh-web-app',
-  '@xiaoso/dsh-workflow-lite',
+  '@minglink/dsh-jailbreak-workflow',
 ]
 
 /**
@@ -55,10 +55,10 @@ export const SHOTS_BUNDLES = [
 export function prepareShotsProfile(options) {
   const name = options.profile ?? SHOTS_PROFILE
   const dir = join(dshHome(), 'profiles', name)
-  mkdirSync(join(dir, 'node_modules', '@xiaoso'), { recursive: true })
+  mkdirSync(join(dir, 'node_modules', '@minglink'), { recursive: true })
 
   // 把本仓库链进 profile：Windows 用 junction（不需要管理员），其它平台用普通目录符号链接
-  const link = join(dir, 'node_modules', '@xiaoso', 'dsh-workflow-lite')
+  const link = join(dir, 'node_modules', '@minglink', 'dsh-jailbreak-workflow')
   rmSync(link, { recursive: true, force: true })
   symlinkSync(REPO_ROOT, link, process.platform === 'win32' ? 'junction' : 'dir')
 
@@ -68,7 +68,9 @@ export function prepareShotsProfile(options) {
       {
         name: `dsh-profile-${name}`,
         private: true,
-        dependencies: { '@xiaoso/dsh-workflow-lite': `link:${REPO_ROOT.replaceAll('\\', '/')}` },
+        dependencies: {
+          '@minglink/dsh-jailbreak-workflow': `link:${REPO_ROOT.replaceAll('\\', '/')}`,
+        },
         dsh: { profile: { bundles: SHOTS_BUNDLES, patchReload: 'startup' } },
       },
       null,
@@ -93,7 +95,7 @@ function generatedPatch(options) {
   return `# 由 tests/support/shots-env.mjs 生成，请勿手改：README 封面截图专用的接线。
 # 模型接到 tests/support/mock-llm.mjs，全程不发真实模型请求。
 
-- id: workflow-lite
+- id: jailbreak-workflow
   config:
     dataDir: ${options.dataDir}
 
@@ -363,7 +365,7 @@ export async function installShotsCookie(page, base, cookie) {
     value: rest.join('='),
   })
   // 不看回执的话，`{success:false}` 会被静默吞掉，30 秒后才以
-  // `waitFor timed out: __WORKFLOW_LITE__` 的面目出现，指向完全无关的地方
+  // `waitFor timed out: __JAILBREAK_WORKFLOW__` 的面目出现，指向完全无关的地方
   if (result?.success !== true) {
     throw new Error(`往浏览器种 cookie 失败：${JSON.stringify(result)}`)
   }

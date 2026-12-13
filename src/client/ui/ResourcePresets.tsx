@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 资源卡的类型标记（预设）：标题栏图标块上的「类型」选择，和每种预设自带的快捷配置。
+ * dsh-jailbreak-workflow — 资源卡的类型标记（预设）：标题栏图标块上的「类型」选择，和每种预设自带的快捷配置。
  *
  * 和步骤的「图标与颜色」同一块浮层（`LookPicker`）：点面板标题左边的图标块（右下角挂调色盘），
  * 上面选卡片的颜色，下面一格一种类型（悬停看名字和说明）。选了就换，内容不合换不了的置灰、悬停说原因。
@@ -8,7 +8,7 @@
  * 加新预设：在 {@link PRESET_UI} 加一行（名字、默认颜色、图标），配置块按需填 `head`（内容上面）/ `tail`（内容下面），
  * 内容清单有自己的规矩（固定几项、每项的默认说明）就填 `items`——清单和编辑框照普通资源的样子画，不另起一块。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/ResourcePresets
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/ResourcePresets
  */
 
 import { isStepColor, type StepColor } from '../../shared/appearance.ts'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 选图标与颜色：点面板标题左边的图标块，弹出色板与图标库。
+ * dsh-jailbreak-workflow — 选图标与颜色：点面板标题左边的图标块，弹出色板与图标库。
  *
  * {@link LookPicker} 是那块浮层本身：上面一排颜色，下面一格格图标（悬停看名字）。
  * - 步骤（{@link AppearancePicker}）：图标库里随便挑，画布上的步骤（属性面板）与「我的步骤」（步骤库详情）共用；
@@ -7,7 +7,7 @@
  *
  * 选了就改，不用确认；「恢复默认」只清颜色和图标这类外观（步骤回到按 id 猜的样子，资源回到类型的颜色）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/AppearancePicker
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/AppearancePicker
  */
 
 import { useState } from 'react'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流中心「工作流」页右栏：导入一个工作流包。
+ * dsh-jailbreak-workflow — 工作流中心「工作流」页右栏：导入一个工作流包。
  *
  * 选文件（或拖进来）→ 一块块传到主机暂存 → 主机解开、校验，回一份预览 → 用户看清单、做决定 → 确认卡 → 落盘。
  *
@@ -8,7 +8,7 @@
  * （skill 里的脚本会被 agent 执行）。名字撞了：另存为新名字（缺省），或并入已有的那张——
  * 并入**不自动存**本机现在的内容，没存成版本就提醒一句。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HubImport
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HubImport
  */
 
 import { Fragment, useEffect, useRef, useState } from 'react'
@@ -33,7 +33,7 @@ import {
   skillDestination,
 } from '../model/pack.ts'
 import { shortTime } from '../model/time.ts'
-import { errorMessage, type WorkflowLiteRpc } from '../rpc.ts'
+import { errorMessage, type WorkflowRpc } from '../rpc.ts'
 import { useConfirm } from './Confirm.tsx'
 import type { PackScope } from './HubExport.tsx'
 import hub from './hub.module.css'
@@ -57,7 +57,7 @@ type Phase =
 
 export function HubImport(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   scope: PackScope
   /** 拖到页面上的那个文件：一进来就开始传。 */
   file: File | null

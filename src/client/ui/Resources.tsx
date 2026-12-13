@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 选中步骤时它连着的资源，与连着资源的线。
+ * dsh-jailbreak-workflow — 选中步骤时它连着的资源，与连着资源的线。
  *
  * - {@link StepResourcesField}：选中步骤时，"它写哪些资源、读哪些资源"，还有交给整个工作流的那些；
  *   能新建一个产出文件、关联图里已有的资源；
@@ -8,7 +8,7 @@
  *
  * 行上悬停 = 画布高亮这个资源的上下游；点一行 = 选中那张卡。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/Resources
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/Resources
  */
 
 import { useState } from 'react'

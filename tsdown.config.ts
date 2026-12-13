@@ -1,5 +1,5 @@
 /**
- * Third-party tsdown build for @xiaoso/dsh-workflow-lite.
+ * Third-party tsdown build for @minglink/dsh-jailbreak-workflow.
  *
  * Node half: plain ESM library build from src — `@deepseek-ai/*` imports stay
  * external (the Loader resolves them through the profile install), so only this
@@ -16,12 +16,12 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { basename, dirname, resolve } from 'node:path'
 import { transform } from 'lightningcss'
-import { defineConfig } from 'tsdown'
+import { defineConfig, type UserConfig } from 'tsdown'
 
 const require_ = createRequire(import.meta.url)
 
 /** Package name — the loader module-table id and the style-tag owner stamp. */
-const ID = '@xiaoso/dsh-workflow-lite'
+const ID = '@minglink/dsh-jailbreak-workflow'
 
 /** Platform modules the frozen loader table answers; every other import inlines. */
 const CLIENT_EXTERNALS = [
@@ -52,22 +52,93 @@ export default defineConfig([
     clean: false,
     deps: {
       neverBundle: [/^@deepseek-ai\//],
+      alwaysBundle: [/^jose($|\/)/],
     },
   },
   {
-    // Browser half: the React Flow canvas, the workflow picker, the plan preview.
-    entry: { client: 'src/client/index.ts' },
+    // Universal host-agnostic runtime + MCP server + Studio server (zero @deepseek-ai runtime deps).
+    entry: { universal: 'src/universal/index.ts' },
     outDir: 'lib',
-    format: ['cjs'],
+    format: ['esm'],
+    platform: 'node',
+    target: 'es2024',
+    dts: false,
+    clean: false,
+    deps: {
+      // Bundle runtime deps into `lib/universal.mjs` so unzipped release archives and
+      // Antigravity sidecars run standalone with zero `node_modules` required.
+      alwaysBundle: [/^jose($|\/)/, /^fflate($|\/)/, /^pathe($|\/)/, /^yaml($|\/)/],
+    },
+    plugins: [
+      {
+        name: 'universal-zero-dsh-purity',
+        resolveId(source: string) {
+          if (source.startsWith('@deepseek-ai/')) {
+            throw new Error(
+              `universal bundle purity: "${source}" is forbidden in host-agnostic universal runtime`,
+            )
+          }
+          return null
+        },
+      },
+    ],
+  },
+  {
+    // Universal CLI (`dsh-workflow mcp | studio | import | setup | sync-skills`).
+    entry: { cli: 'src/universal/cli.ts' },
+    outDir: 'lib',
+    format: ['esm'],
+    platform: 'node',
+    target: 'es2024',
+    dts: false,
+    clean: false,
+    deps: {
+      // Bundle runtime deps into `lib/cli.mjs` so `node package/lib/cli.mjs` works
+      // directly from `dsh-jailbreak-workflow-local.zip` without installing `node_modules`.
+      alwaysBundle: [/^jose($|\/)/, /^fflate($|\/)/, /^pathe($|\/)/, /^yaml($|\/)/],
+    },
+    outputOptions: {
+      banner: '#!/usr/bin/env node',
+    },
+    plugins: [
+      {
+        name: 'cli-zero-dsh-purity',
+        resolveId(source: string) {
+          if (source.startsWith('@deepseek-ai/')) {
+            throw new Error(
+              `cli bundle purity: "${source}" is forbidden in host-agnostic CLI runtime`,
+            )
+          }
+          return null
+        },
+      },
+    ],
+  },
+  browserBundle(false),
+  browserBundle(true),
+])
+
+function browserBundle(standalone: boolean): UserConfig {
+  return {
+    // Browser half: the React Flow canvas, the workflow picker, the plan preview.
+    entry: standalone ? { canvas: 'src/client/canvas.tsx' } : { client: 'src/client/index.ts' },
+    outDir: 'lib',
+    format: standalone ? ['esm'] : ['cjs'],
     platform: 'browser',
     dts: false,
     sourcemap: true,
     clean: false,
     deps: {
-      neverBundle: CLIENT_EXTERNALS,
+      neverBundle: standalone ? [] : CLIENT_EXTERNALS,
       // tsdown 默认会把 `dependencies` 外部化——但 `@xyflow/react` / `elkjs` / `pathe` / `markdown-it`
       // 是我们自己的产物，必须**打进来**：模块加载器只认冻结的平台 externals，留在 require() 里就是运行时报错。
-      alwaysBundle: [/^@xyflow\//, /^elkjs($|\/)/, /^pathe($|\/)/, /^markdown-it($|\/|-)/],
+      alwaysBundle: [
+        ...(standalone ? [/^react(-dom)?($|\/)/, /^scheduler($|\/)/] : []),
+        /^@xyflow\//,
+        /^elkjs($|\/)/,
+        /^pathe($|\/)/,
+        /^markdown-it($|\/|-)/,
+      ],
     },
     define: {
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production'),
@@ -78,10 +149,10 @@ export default defineConfig([
       {
         // Build-time mirror of the module-edge rules: cross-plugin @deepseek-ai
         // value imports are forbidden (type-only imports are erased).
-        name: 'workflow-lite-bundle-purity',
+        name: 'jailbreak-workflow-bundle-purity',
         resolveId(source: string) {
           if (!source.startsWith('@deepseek-ai/')) return null
-          if (CLIENT_EXTERNALS.includes(source)) return null
+          if (!standalone && CLIENT_EXTERNALS.includes(source)) return null
           throw new Error(
             `client bundle purity: "${source}" is not a platform module — cross-plugin value imports are forbidden`,
           )
@@ -91,7 +162,7 @@ export default defineConfig([
         // CSS（含 CSS Modules）走 lightningcss：
         // - `*.module.css` 产出哈希化的类名表 + 注入 <style data-plugin>；
         // - 普通 `.css`（例如 React Flow 自己的样式表）只注入、不导出类名表。
-        name: 'workflow-lite-css',
+        name: 'jailbreak-workflow-css',
         resolveId(source: string, importer: string | undefined) {
           if (!source.endsWith('.css')) return null
           let abs: string
@@ -132,13 +203,15 @@ export default defineConfig([
         },
       },
     ],
-    outputOptions: {
-      entryFileNames: 'client.js',
-      // 模块加载器只认这一个文件：按需 import() 的模块（ELK）也内联进来，不拆出单独的块。
-      codeSplitting: false,
-      banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(ID)}, factory: (require) => {`,
-      footer: 'return module.exports; } });',
-      intro: 'var module = { exports: {} }; var exports = module.exports;',
-    },
-  },
-])
+    outputOptions: standalone
+      ? { entryFileNames: 'canvas.js', codeSplitting: false }
+      : {
+          entryFileNames: 'client.js',
+          // 模块加载器只认这一个文件：按需 import() 的模块（ELK）也内联进来，不拆出单独的块。
+          codeSplitting: false,
+          banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(ID)}, factory: (require) => {`,
+          footer: 'return module.exports; } });',
+          intro: 'var module = { exports: {} }; var exports = module.exports;',
+        },
+  }
+}

@@ -1,11 +1,11 @@
 /**
- * dsh-workflow-lite — 「执行前填写」：图里有输入节点时，点「执行」先在这里回答问题。
+ * dsh-jailbreak-workflow — 「执行前填写」：图里有输入节点时，点「执行」先在这里回答问题。
  *
  * 问题按画布上从上到下、从左到右的顺序排。每题显示问题、说明（只给填写的人看）、按题型的控件：
  * 一句话 / 多行文字是输入框（占位文字是灰字提示、默认值预先填好），单选 / 多选是一列选项。
  * 必填的都有了回答才能执行；回答随「执行」一起交给插件，编译进计划的「本次执行」段。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/InputsDialog
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/InputsDialog
  */
 
 import { useEffect, useRef, useState } from 'react'

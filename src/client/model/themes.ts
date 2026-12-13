@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 画布的配色主题：亮色、暗色各四套。
+ * dsh-jailbreak-workflow — 画布的配色主题：亮色、暗色各四套。
  *
  * 亮 / 暗跟着宿主设在 `<html>` 上的 `color-scheme` 走；人只挑「亮的时候用哪套、暗的时候用哪套」
  * （工作流中心「设置」页）。每套主题给出一份完整的基础色，视图根节点按选中的两套写成
@@ -14,7 +14,7 @@
  * 每套都要过同一套检查（tests/client/themes.spec.ts）：三级文字、强调色文字、语义色、
  * 七种线色、步骤图标色在面板上过 4.5:1，线色在画布上过 3:1，七种线两两的 OKLab 色差不小于 8。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/themes
+ * @module @minglink/dsh-jailbreak-workflow/client/model/themes
  */
 
 export type ThemeMode = 'light' | 'dark'

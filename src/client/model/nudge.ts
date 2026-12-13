@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 直角线分道（nudging）：不同颜色的线不叠在同一条道上。
+ * dsh-jailbreak-workflow — 直角线分道（nudging）：不同颜色的线不叠在同一条道上。
  *
  * 每条直角线是各自挑路的（走廊、绕行折线），两条不同种类的线常常挑中同一条缝、同一条走廊，
  * 叠成一根分不清。这里在挑完路之后统一过一遍（libavoid 的 orthogonal nudging 那一步的简化版）：
@@ -11,9 +11,10 @@
  * - 道的先后按线从哪边来、往哪边去排（从上面来的走上面那条道），尽量不因为分道再多出交叉。
  *
  * 纯计算，不碰 DOM。
- * @module @xiaoso/dsh-workflow-lite/client/model/nudge
+ * @module @minglink/dsh-jailbreak-workflow/client/model/nudge
  */
 
+import { gridOf } from './boxGrid.ts'
 import type { Rect } from './route.ts'
 
 export interface Track {
@@ -202,7 +203,13 @@ function spread(
 function channel(segment: Segment, boxes: readonly Rect[], axis: 'h' | 'v'): [number, number] {
   let from = -Infinity
   let to = Infinity
-  for (const box of boxes) {
+  if (segment.lo + 1 >= segment.hi - 1) return [from, to]
+  const grid = gridOf(boxes)
+  const candidates =
+    axis === 'h'
+      ? grid.acrossColumns(segment.lo + 1, segment.hi - 1)
+      : grid.acrossRows(segment.lo + 1, segment.hi - 1)
+  for (const box of candidates) {
     const [start, size, cross, depth] =
       axis === 'h' ? [box.x, box.w, box.y, box.h] : [box.y, box.h, box.x, box.w]
     if (start + size <= segment.lo + 1 || start >= segment.hi - 1) continue

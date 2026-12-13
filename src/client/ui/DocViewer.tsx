@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 看一份文档的模态框（产出文件、SKILL.md 共用）。
+ * dsh-jailbreak-workflow — 看一份文档的模态框（产出文件、SKILL.md 共用）。
  *
  * 标题行：图标、名字、一行元信息，右边「预览 / 源码」（Markdown、HTML、CSV、压成一行的 JSON 才有）、复制路径、
  * 用其他程序打开（含在文件管理器中显示）、关闭。正文：Markdown 默认排版，HTML 默认在沙箱框里渲染
@@ -10,7 +10,7 @@
  * 给了 `edit` 就多一个「编辑」：整块文字在这里改（提示词、摘要这类大段文字都在弹窗里改）。
  * 调用方还能在标题行加按钮（`tools`），在正文右边放一栏（`side`：产出的各轮版本），框子大小不变、正文让出位置。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/DocViewer
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/DocViewer
  */
 
 import { useEffect, useRef, useState } from 'react'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例里产出的各版：写它的步骤每一轮做完存一份，循环迭代时能回头看每一轮写成了什么样。
+ * dsh-jailbreak-workflow — 实例里产出的各版：写它的步骤每一轮做完存一份，循环迭代时能回头看每一轮写成了什么样。
  *
  * 什么时候存（{@link historyPlan}，看步骤状态的前后变化）：
  * - 写它的步骤一轮做完（变成完成或失败）：存这一刻的样子，记下步骤、第几轮、结果；
@@ -14,7 +14,7 @@
  * {@link RUN_HISTORY_FILE_MAX} 的不存，整个实例最多 {@link RUN_HISTORY_INSTANCE_MAX}（超了从版数最多的那份删中间的）。
  * 文件夹不存。只有插件里执行时才有（导出成 skill 的执行没有插件看着）。
  *
- * @module @xiaoso/dsh-workflow-lite/host/runs/history
+ * @module @minglink/dsh-jailbreak-workflow/host/runs/history
  */
 
 import { createHash } from 'node:crypto'
@@ -33,6 +33,7 @@ import {
   type RunVersion,
 } from '../../shared/wire.ts'
 import { ensureDir, readFileText, removeTree, writeFileAtomic } from '../store/atomic.ts'
+import { isStatStable, sha256Text } from '../store/concurrency.ts'
 import { runDir } from './store.ts'
 
 export const HISTORY_DIR = 'history'
@@ -115,18 +116,29 @@ function fileItems(document: WorkflowDocument, step: string, writes: boolean): H
 /** 步骤给了这个判定，流程会不会绕回它自己（顺着判定那条线往下走，能走回来）。 */
 export function verdictLoopsBack(document: WorkflowDocument, step: string, value: string): boolean {
   const edges = flowEdges(document)
-  const start = edges
-    .filter((edge) => idKey(edge.source) === idKey(step) && edgeWhen(edge) === value)
-    .map((edge) => idKey(edge.target))
+  const stepKey = idKey(step)
+  const out = new Map<string, string[]>()
+  const queue: string[] = []
+  for (const edge of edges) {
+    const src = idKey(edge.source)
+    const tgt = idKey(edge.target)
+    let list = out.get(src)
+    if (list === undefined) {
+      list = []
+      out.set(src, list)
+    }
+    list.push(tgt)
+    if (src === stepKey && edgeWhen(edge) === value) queue.push(tgt)
+  }
   const seen = new Set<string>()
-  const queue = [...start]
-  while (queue.length > 0) {
-    const current = queue.shift() as string
-    if (current === idKey(step)) return true
+  for (let head = 0; head < queue.length; head += 1) {
+    const current = queue[head] as string
+    if (current === stepKey) return true
     if (seen.has(current)) continue
     seen.add(current)
-    for (const edge of edges) {
-      if (idKey(edge.source) === current) queue.push(idKey(edge.target))
+    const next = out.get(current)
+    if (next !== undefined) {
+      for (const target of next) queue.push(target)
     }
   }
   return false
@@ -212,9 +224,19 @@ function safeExt(full: string): string {
   return /^\.[a-z0-9]{1,12}$/u.test(ext) ? ext : ''
 }
 
+const MAX_HISTORY_CACHE = 2048
+
+interface CachedHistory {
+  mtimeMs: number
+  size: number
+  hash: string
+  index: HistoryIndex
+}
+
 /** 一个实例的各版：读、存、删。写都在实例的写入队列里（状态、用户改动同一条队），这里不另加锁。 */
 export class RunHistory {
   private readonly dataDir: () => string
+  private readonly cache = new Map<string, CachedHistory>()
 
   constructor(dataDir: () => string) {
     this.dataDir = dataDir
@@ -225,7 +247,49 @@ export class RunHistory {
   }
 
   private async read(id: string): Promise<HistoryIndex> {
-    return parseIndex(await readFileText(join(this.dir(id), INDEX_FILE)).catch(() => null))
+    const file = join(this.dir(id), INDEX_FILE)
+    const info = await stat(file).catch(() => null)
+    if (info === null || !info.isFile()) {
+      this.cache.delete(id)
+      return emptyIndex()
+    }
+    const cached = this.cache.get(id)
+    if (
+      cached !== undefined &&
+      cached.mtimeMs === info.mtimeMs &&
+      cached.size === info.size &&
+      isStatStable(info.mtimeMs)
+    ) {
+      this.cache.delete(id)
+      this.cache.set(id, cached)
+      return cached.index
+    }
+    const text = await readFileText(file).catch(() => null)
+    if (text === null) {
+      this.cache.delete(id)
+      return emptyIndex()
+    }
+    const hash = sha256Text(text)
+    if (cached !== undefined && cached.hash === hash) {
+      cached.mtimeMs = info.mtimeMs
+      cached.size = info.size
+      this.cache.delete(id)
+      this.cache.set(id, cached)
+      return cached.index
+    }
+    const index = parseIndex(text)
+    this.remember(id, { mtimeMs: info.mtimeMs, size: info.size, hash, index })
+    return index
+  }
+
+  private remember(id: string, entry: CachedHistory): void {
+    this.cache.delete(id)
+    this.cache.set(id, entry)
+    while (this.cache.size > MAX_HISTORY_CACHE) {
+      const oldest = this.cache.keys().next()
+      if (oldest.done) break
+      this.cache.delete(oldest.value)
+    }
   }
 
   /** 每项存了几版、变过几次（`run/stat` 用）。 */
@@ -274,7 +338,9 @@ export class RunHistory {
   ): Promise<void> {
     if (plan.captures.length === 0 && plan.verdicts.length === 0) return
     const dir = this.dir(id)
+    this.cache.delete(id)
     const index = await this.read(id)
+    this.cache.delete(id)
     let changed = false
     for (const capture of plan.captures) {
       const key = historyKey(capture.node, capture.item)
@@ -317,7 +383,18 @@ export class RunHistory {
     }
     if (!changed) return
     trimToBudget(index)
-    await writeFileAtomic(join(dir, INDEX_FILE), `${JSON.stringify(index)}\n`)
+    const serialized = `${JSON.stringify(index)}\n`
+    const indexFile = join(dir, INDEX_FILE)
+    await writeFileAtomic(indexFile, serialized)
+    const info = await stat(indexFile).catch(() => null)
+    if (info !== null) {
+      this.remember(id, {
+        mtimeMs: info.mtimeMs,
+        size: info.size,
+        hash: sha256Text(serialized),
+        index,
+      })
+    }
     await this.sweep(dir, index)
   }
 
@@ -372,6 +449,7 @@ export class RunHistory {
 
   /** 删掉一个实例存的所有版本。 */
   async clear(id: string): Promise<void> {
+    this.cache.delete(id)
     await removeTree(this.dir(id))
   }
 }

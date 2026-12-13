@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例视图里用户攒的状态改动（草稿）。
+ * dsh-jailbreak-workflow — 实例视图里用户攒的状态改动（草稿）。
  *
  * 改动不实时落盘：先记成"字段 → 改前 / 改后"的清单，用户确认后一次交给 host（`run/save`）。
  * 草稿期间状态文件照常刷新：模型改了别的字段，画布跟着变；模型改了用户也改过的**同一个**字段，
@@ -7,7 +7,7 @@
  *
  * 全是纯函数：实例视图只负责把它们接到界面上。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/runDraft
+ * @module @minglink/dsh-jailbreak-workflow/client/model/runDraft
  */
 
 import {

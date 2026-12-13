@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 「画布展示」：面板里一个开关加一行摘要，细项收在一张浮层里（{@link DisplayOptions}）。
+ * dsh-jailbreak-workflow — 「画布展示」：面板里一个开关加一行摘要，细项收在一张浮层里（{@link DisplayOptions}）。
  *
  * 开了之后资源卡在画布上变成一块展示区（见 Canvas 的展示卡与 ResourceDisplay）。
  * 面板里只留开关和「大 448×256 · 100% · 柔边镂空」这样一行，点「调整」浮出细项；画布上选中展示卡，
@@ -9,7 +9,7 @@
  * 见 app/displayLook.ts；下面一个「隐藏标题」）、适配（展示的是文件时：写它的步骤的任务描述里带上卡片尺寸）。说明都收进提示里。
  * 实例视图里改的只是这个实例（和挪卡片一样进草稿栏，存的时候不通知模型）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/DisplaySettings
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/DisplaySettings
  */
 
 import { useRef, useState } from 'react'

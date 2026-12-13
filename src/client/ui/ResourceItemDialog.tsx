@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 编辑（或新加）资源里的一项：模态框。
+ * dsh-jailbreak-workflow — 编辑（或新加）资源里的一项：模态框。
  *
  * 面板里的清单一行只放名字和位置；值、说明、「浏览」「从清单选」这些交互都在这里，有地方好好写。
  * - 文件 / 文件夹：路径 +「浏览」（主机上选）；下面写出实际位置（相对路径看有没有步骤写它）。
@@ -10,7 +10,7 @@
  * 标出「默认 / 已改」，改过的能恢复默认；删空或改回默认的，存的时候就不留说明（之后默认措辞改进了也跟着变）。
  * 「完成」时才一次交出去（一次改动 = 一条撤销步），交出去的永远是写法合法、不重复的一项。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/ResourceItemDialog
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/ResourceItemDialog
  */
 
 import { useEffect, useRef, useState } from 'react'

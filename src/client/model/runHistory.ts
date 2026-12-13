@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 实例视图的撤销 / 重做：图的改动和状态的改动排成一条。
+ * dsh-jailbreak-workflow — 实例视图的撤销 / 重做：图的改动和状态的改动排成一条。
  *
  * 两边各有自己的撤销栈（图：编辑器状态机；状态：草稿）。这里只记"每一步是哪一边的"，
  * 撤销时弹出最后一步、交给那一边撤；两边的栈有了变化（新的一步、到上限挤掉最早的、存完 / 放弃后清空），
@@ -7,7 +7,7 @@
  *
  * 新的一步之后不能再重做：哪一边有了新的一步，另一边的重做栈也要丢掉（`dropFuture` 告诉调用方丢哪边）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/runHistory
+ * @module @minglink/dsh-jailbreak-workflow/client/model/runHistory
  */
 
 export type HistorySide = 'graph' | 'state'

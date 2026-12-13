@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 属性面板（右侧，选中东西时才出现）。
+ * dsh-jailbreak-workflow — 属性面板（右侧，选中东西时才出现）。
  *
  * 选中步骤：名称、提示词、产出文件、连接，底部是复制 / 存为模板 / 删除。
  * 选中连线：两端、"什么时候走这条线"、删除。
@@ -8,7 +8,7 @@
  * 不合法的值（带竖线的名称、绝对路径的产出、带空格的判据）**不写进文档**，只在原地标红——
  * 文档里永远只有能保存的东西。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/Inspector
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/Inspector
  */
 
 import { useEffect, useRef, useState } from 'react'

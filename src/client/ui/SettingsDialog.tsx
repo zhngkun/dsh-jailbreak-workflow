@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 「工作流设置」对话框：整张工作流的全局配置，都会编译进派发计划。
+ * dsh-jailbreak-workflow — 「工作流设置」对话框：整张工作流的全局配置，都会编译进派发计划。
  *
  * 三块（画在 `SettingsFields.tsx`），一项一行，不堆说明——细节收在各自的「?」里：
  * - **执行方式**：自动 / 串行 / 主 agent + 子代理 / Agent 团队（四张卡），下面一行**复用执行者**：
@@ -10,7 +10,7 @@
  *
  * 「完成」时一次交出去（一次改动 = 一条撤销步）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/SettingsDialog
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/SettingsDialog
  */
 
 import { useRef, useState } from 'react'

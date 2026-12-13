@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 读写线挂在哪两个连接点上、怎么走。
+ * dsh-jailbreak-workflow — 读写线挂在哪两个连接点上、怎么走。
  *
  * 画布的版式语法是「左右走流程，上下走文件」：步骤左右两侧只接步骤之间的线，读写线一律挂在
  * 步骤的上下边。文件卡和步骤卡一样「左进右出」：左边的空心圈接写入，右边的实心点拖出去是读取。
@@ -13,7 +13,7 @@
  * 连接点在卡片边上的位置也定在这里（`STEP_SPOTS` / `FILE_SPOTS`），卡片组件照着摆，
  * 拖线预览照着算，三处永远一致。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/route
+ * @module @minglink/dsh-jailbreak-workflow/client/model/route
  */
 
 import { gridOf } from './boxGrid.ts'

@@ -1,12 +1,12 @@
 /**
- * dsh-workflow-lite — 主机上的东西：资源节点「选文件 / 选文件夹 / 选 Skill」时列给画布看。
+ * dsh-jailbreak-workflow — 主机上的东西：资源节点「选文件 / 选文件夹 / 选 Skill」时列给画布看。
  *
  * - {@link listHostDir}：列一个目录里有什么（只给名字和是不是目录，**不读内容**），外加几个可以跳去的根；
  * - {@link listSkills}：会话里的 agent 能用的 skill（只列模型能用的）；{@link readSkill}：读一个的全文。
  *
  * 只读。画布那头是本机用户自己在选路径，选中的路径原样进图，执行时由模型自己去读。
  *
- * @module @xiaoso/dsh-workflow-lite/host/hostFs
+ * @module @minglink/dsh-jailbreak-workflow/host/hostFs
  */
 
 import type { Dirent } from 'node:fs'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 编辑器状态机（**纯逻辑**，组件只管接线）。
+ * dsh-jailbreak-workflow — 编辑器状态机（**纯逻辑**，组件只管接线）。
  *
  * 事实源是磁盘上的那份 JSON。三个计数讲清"有没有没落盘的改动"：
  * - `rev`       每次改文档 +1（撤销/重做也算——它们同样需要落盘）；
@@ -10,7 +10,7 @@
  *
  * 节点身份一律按 `idKey`（大小写不敏感）比较；`label` 只用于显示。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/editor
+ * @module @minglink/dsh-jailbreak-workflow/client/model/editor
  */
 
 import { pickAppearance } from '../../shared/appearance.ts'
@@ -546,7 +546,15 @@ function applyEdit(doc: WorkflowDocument, selection: Selection, edit: Edit): App
       const node = findNode(doc, edit.id)
       if (node === undefined || !isStep(node)) return null
       const data: NodeData = { ...node.data, ...edit.patch }
-      for (const key of ['label', 'description', 'icon', 'color', 'prompt', 'output'] as const) {
+      for (const key of [
+        'label',
+        'description',
+        'icon',
+        'color',
+        'prompt',
+        'modelRef',
+        'output',
+      ] as const) {
         if (key in edit.patch && edit.patch[key] === undefined) delete data[key]
       }
       if ('output' in edit.patch) {

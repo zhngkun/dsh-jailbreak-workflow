@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 画布：把文档画成步骤卡与连线，把指针操作翻译成编辑动作。
+ * dsh-jailbreak-workflow — 画布：把文档画成步骤卡与连线，把指针操作翻译成编辑动作。
  *
  * 文档是事实源，React Flow 只负责渲染与手势：
  * - 节点对象按"文档里的那个节点 + 选中/语气"缓存，没变的节点保持同一个引用，React Flow
@@ -8,7 +8,7 @@
  *   一条撤销步、一次保存；
  * - 选中态由文档这边说了算，单向告诉 React Flow。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/Canvas
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/Canvas
  */
 
 import {
@@ -141,6 +141,7 @@ import type { FocusFile } from './Handoff.tsx'
 import hand from './handoff.module.css'
 import { Icon, type IconName } from './Icon.tsx'
 import { ACCESS_COLOR, type Access, WHEN_COLOR, type WhenKind, whenKind } from './lines.ts'
+import { StepModel } from './ModelConsole.tsx'
 import {
   FadeRing,
   SwapIcon,
@@ -247,6 +248,7 @@ interface StepRun {
 }
 
 interface StepData extends Record<string, unknown> {
+  modelRef?: string
   title: string
   /** 挂着读写线的连接点（这些点才显示出来）。 */
   used: readonly string[]
@@ -590,6 +592,7 @@ const StepCard = memo(function StepCard(props: NodeProps<StepFlowNode>): React.J
       ) : (
         <p className={css.cardBody}>{data.excerpt}</p>
       )}
+      <StepModel step={id} value={data.modelRef} />
       <Handle
         id="out"
         type="source"
@@ -2147,11 +2150,29 @@ export function Canvas(props: CanvasProps): React.JSX.Element {
     [],
   )
 
-  /** 每个资源谁写、谁读（悬停资源卡时据此标角色）。 */
-  const files = useMemo(
-    () => resourceGraph({ nodes: doc.nodes, edges: doc.edges, viewport: doc.viewport }),
-    [doc.nodes, doc.edges],
-  )
+  /** 每个资源谁写、谁读（悬停资源卡时据此标角色）。改步骤提示词、名称、描述或挪卡片时不重算。 */
+  const filesCache = useRef<{ key: string; files: ReturnType<typeof resourceGraph> } | null>(null)
+  const files = useMemo(() => {
+    const nodes = doc.nodes
+      .map((node) => {
+        const mem = isResource(node) ? memoryOf(node.data) : undefined
+        return `${node.id}~${node.type}~${mem === undefined ? '' : `${mem.type}:${mem.memory}`}`
+      })
+      .join(';')
+    const edges = doc.edges
+      .map(
+        (edge) =>
+          `${edge.id}~${edge.source}~${edge.target}~${edge.data?.update === true ? 'u' : ''}`,
+      )
+      .join(';')
+    const key = `${nodes}#${edges}`
+    if (filesCache.current !== null && filesCache.current.key === key) {
+      return filesCache.current.files
+    }
+    const computed = resourceGraph({ nodes: doc.nodes, edges: doc.edges, viewport: doc.viewport })
+    filesCache.current = { key, files: computed }
+    return computed
+  }, [doc.nodes, doc.edges, doc.viewport])
 
   /** 开着记忆的步骤（写着一张记忆卡的那些，规范大小写）。 */
   const memorySteps = useMemo(() => {
@@ -2708,6 +2729,7 @@ export function Canvas(props: CanvasProps): React.JSX.Element {
             used,
             title:
               node.data.label === undefined || node.data.label === '' ? node.id : node.data.label,
+            modelRef: node.data.modelRef,
             look: lookOf(node.id, node.data),
             // 写了描述就用描述（那是给人看的一句话），没写才摘提示词。
             excerpt:

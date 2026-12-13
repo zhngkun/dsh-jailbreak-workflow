@@ -1,10 +1,10 @@
 /**
- * dsh-workflow-lite — 工作流中心里的一个实例：工作流名、会话标题、建立时间、目标；进度、总状态；
+ * dsh-jailbreak-workflow — 工作流中心里的一个实例：工作流名、会话标题、建立时间、目标；进度、总状态；
  * 查看、移到本会话、删除（文字按钮在前、图标按钮成组在后；确认卡浮在删除按钮旁边，问要不要连状态文件一起删；行不挪位）。
  * 整体状态的小标能点：挑一个新状态、二次确认后直接改（{@link HubRunStatus}）。
  * 状态文件读不出来时，小标能点：行下面展开原因（找不到的路径，或哪几处写得不对）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HubRunRow
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HubRunRow
  */
 
 import { useEffect, useState } from 'react'

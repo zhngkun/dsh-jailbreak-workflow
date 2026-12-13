@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 自动布局。
+ * dsh-jailbreak-workflow — 自动布局。
  *
  * 整图重排交给 ELK（`elkjs` 的 layered 算法）：分层、同层排序（减少交叉）、算坐标都是它做的。
  * 我们只把自己的版式语法喂给它：
@@ -17,7 +17,7 @@
  *
  * `(0,0)` 是"还没摆过"的哨兵值（host 新建节点时的初始坐标），所以版面原点不落在它上面。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/layout
+ * @module @minglink/dsh-jailbreak-workflow/client/model/layout
  */
 
 import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk-api.js'

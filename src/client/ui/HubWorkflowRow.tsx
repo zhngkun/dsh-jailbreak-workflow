@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流中心「工作流」页左边的一行：点它看这张的版本；改名、删除就在这一行上。
+ * dsh-jailbreak-workflow — 工作流中心「工作流」页左边的一行：点它看这张的版本；改名、删除就在这一行上。
  *
  * - 「改名 / 删除」平时藏着，悬停或键盘移到这一行时浮在右端，和「正在编辑」的小绿点换着显示
  *   （只动透明度，名字不挪）；触屏没有悬停，一直显示。
@@ -7,7 +7,7 @@
  *   回车或点开确认，Esc 取消（对话框不跟着关）。
  * - 删除的确认卡挂在这一行的删除按钮上（由 `HubWorkflowList` 统一管）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HubWorkflowRow
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HubWorkflowRow
  */
 
 import { useEffect, useRef } from 'react'

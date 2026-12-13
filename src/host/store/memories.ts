@@ -1,11 +1,11 @@
 /**
- * dsh-workflow-lite — 记忆库：`<dataDir>/memories/`。
+ * dsh-jailbreak-workflow — 记忆库：`<dataDir>/memories/`。
  *
  * 一条记忆 = `<id>.json`（元数据）+ `<id>/`（一份 skill 文件夹，图里写 `{memory}/<id>`，执行时模型直接读写）。
  * 本模块管增删改、列表（连同哪些工作流在用）和只读浏览；版本在 `memoryVersions.ts`。
  * 浏览走实例文件夹浏览的那几样（`runs/files.ts`），同样只许往下走、软链指出去的不认。
  *
- * @module @xiaoso/dsh-workflow-lite/host/store/memories
+ * @module @minglink/dsh-jailbreak-workflow/host/store/memories
  */
 
 import type { Dirent } from 'node:fs'
@@ -42,6 +42,7 @@ import {
   resolveSelfImage,
 } from '../runs/files.ts'
 import { readFileText, removeTree, unlinkFile, writeFileAtomic } from './atomic.ts'
+import { IO_CONCURRENCY, mapLimit } from './concurrency.ts'
 import {
   JSON_SUFFIX,
   memoriesDir,
@@ -57,7 +58,7 @@ const MAX_SEQUENTIAL = 99
 export interface MemoryDeps {
   dataDir: string
   /** 列「在用的工作流」要扫各工作流当前存的那份。 */
-  repository: Pick<Repository, 'list' | 'load'>
+  repository: Pick<Repository, 'list' | 'load' | 'memoryUsage'>
   now?: () => number
 }
 
@@ -139,16 +140,26 @@ async function takenIds(dataDir: string): Promise<Set<string>> {
 
 /** 各工作流当前存的那份引用了哪些记忆：记忆 id 的 `idKey` → 工作流名（按名字排）。 */
 export async function memoryUsage(
-  repository: Pick<Repository, 'list' | 'load'>,
+  repository: Pick<Repository, 'list' | 'load' | 'memoryUsage'>,
 ): Promise<Map<string, string[]>> {
+  if (repository.memoryUsage !== undefined) return repository.memoryUsage()
   const usage = new Map<string, string[]>()
   const listed = await repository.list()
-  for (const workflow of listed.workflows) {
-    const loaded = await repository.load(workflow.name)
-    if (loaded.document === null) continue
-    for (const id of memoryRefs(loaded.document)) {
+  const loaded = await mapLimit(listed.workflows, IO_CONCURRENCY, (workflow) =>
+    repository.load(workflow.name),
+  )
+  for (let index = 0; index < listed.workflows.length; index += 1) {
+    const workflow = listed.workflows[index]
+    const doc = loaded[index]?.document
+    if (workflow === undefined || doc === null || doc === undefined) continue
+    for (const id of memoryRefs(doc)) {
       const key = idKey(id)
-      usage.set(key, [...(usage.get(key) ?? []), workflow.name])
+      let names = usage.get(key)
+      if (names === undefined) {
+        names = []
+        usage.set(key, names)
+      }
+      names.push(workflow.name)
     }
   }
   for (const names of usage.values()) names.sort((a, b) => a.localeCompare(b))
@@ -163,12 +174,13 @@ async function folderStats(
   if (tree === null || !tree.dir) return { files: 0, bytes: 0, updatedAt: null }
   let updatedAt: number | null = null
   for (const file of tree.files) {
-    try {
-      const info = await stat(file.full)
-      if (updatedAt === null || info.mtimeMs > updatedAt) updatedAt = info.mtimeMs
-    } catch {
-      // 走完树之后被删了：不算。
-    }
+    const mtimeMs =
+      file.mtimeMs ??
+      (await stat(file.full).then(
+        (info) => info.mtimeMs,
+        () => null,
+      ))
+    if (mtimeMs !== null && (updatedAt === null || mtimeMs > updatedAt)) updatedAt = mtimeMs
   }
   return { files: tree.files.length, bytes: tree.bytes, updatedAt }
 }
@@ -211,12 +223,9 @@ export async function memoryEntry(deps: MemoryDeps, id: string): Promise<Outcome
 
 /** 库里的全部记忆，按名称排。 */
 export async function listMemories(deps: MemoryDeps): Promise<MemoryEntry[]> {
-  const usage = await memoryUsage(deps.repository)
-  const entries: MemoryEntry[] = []
-  for (const id of await memoryIds(deps.dataDir)) {
-    const entry = await entryOf(deps.dataDir, id, usage)
-    if (entry !== null) entries.push(entry)
-  }
+  const [usage, ids] = await Promise.all([memoryUsage(deps.repository), memoryIds(deps.dataDir)])
+  const loaded = await mapLimit(ids, IO_CONCURRENCY, (id) => entryOf(deps.dataDir, id, usage))
+  const entries = loaded.filter((entry): entry is MemoryEntry => entry !== null)
   const title = (entry: MemoryEntry): string => (entry.name.trim() === '' ? entry.id : entry.name)
   return entries.sort((a, b) => title(a).localeCompare(title(b)) || a.id.localeCompare(b.id))
 }

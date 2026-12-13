@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — CSV / TSV 排成表（展示卡、查看框共用）。
+ * dsh-jailbreak-workflow — CSV / TSV 排成表（展示卡、查看框共用）。
  *
  * 第一行当表头、钉在上面；最左一列行号、横着滚时也钉着；数字列右对齐、等宽数字；隔行一层浅底。
  * 列宽跟着内容走，太长的格子截成省略号（悬停看全文）；格子里的换行显示成 ⏎，一行还是一行。
@@ -7,7 +7,7 @@
  * 展示卡还能按设置隐藏几列（`hide`）、按一列排（`sort`，只排读到的这些行）、数字列垫一条按大小比例的浅条（`bars`）；
  * 给了 `onSort` 表头能点：点一下从小到大，再点倒过来，第三下回到原顺序。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/DataTable
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/DataTable
  */
 
 import { useEffect, useMemo } from 'react'

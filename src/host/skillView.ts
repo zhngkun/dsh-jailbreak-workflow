@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 以会话里那个 agent 的眼光看 skill。
+ * dsh-jailbreak-workflow — 以会话里那个 agent 的眼光看 skill。
  *
  * web 版 DSH 把本地 skill 的发现（项目的 `.dsh/skills` `.agents/skills`、`~/.dsh/skills`、
  * `~/.agents/skills`）挂在 **agent 预设**底下：每个预设自己的 `skill-filesystem` 注册进它那一层。
@@ -11,7 +11,7 @@
  *
  * `agentPresets` 不在本项目的依赖里，按形状收窄，不对就退回全局那一层。
  *
- * @module @xiaoso/dsh-workflow-lite/host/skillView
+ * @module @minglink/dsh-jailbreak-workflow/host/skillView
  */
 
 import type { Context } from '@deepseek-ai/cordis'

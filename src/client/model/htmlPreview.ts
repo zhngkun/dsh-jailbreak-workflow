@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 在查看框里渲染 HTML 之前，给页面补细滚动条，颜色跟着页面自己的底色走。
+ * dsh-jailbreak-workflow — 在查看框里渲染 HTML 之前，给页面补细滚动条，颜色跟着页面自己的底色走。
  *
  * 框里的页面是独立的源，外面的样式进不去，只能在交给 `srcdoc` 的文字里补。
  *
@@ -12,7 +12,7 @@
  *
  * 看板（画布展示的网页）再多补一段：标出卡片 / 查看框模式、写上画布主题的 `--board-*` 变量，换主题时就地改（约定见 shared/board.ts）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/htmlPreview
+ * @module @minglink/dsh-jailbreak-workflow/client/model/htmlPreview
  */
 
 import {

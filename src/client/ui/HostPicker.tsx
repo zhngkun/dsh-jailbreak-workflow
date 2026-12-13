@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 「选择文件 / 选择文件夹」：在主机上点着选，不用手敲路径。
+ * dsh-jailbreak-workflow — 「选择文件 / 选择文件夹」：在主机上点着选，不用手敲路径。
  *
  * 模态框：上面是面包屑路径（每一级都能点，旁边的笔切成输入框直接敲路径）和几个常用位置
  * （工作区、主目录、各个盘符），中间是当前目录里的东西，下面是已选几项。
@@ -16,7 +16,7 @@
  * 选中的是绝对路径（分隔符 `/`），原样进资源。
  * `single`：编辑一项时换它的路径——只能选一个，选另一个就换过去。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HostPicker
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HostPicker
  */
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'

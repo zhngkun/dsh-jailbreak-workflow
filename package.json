@@ -1,7 +1,7 @@
 {
-  "name": "@xiaoso/dsh-workflow-lite",
-  "version": "0.11.0",
-  "description": "Lightweight agent workflow for DeepSeek Harness: one workflow = one JSON (React Flow native) with prompts inline, compiled into a dispatch plan the model executes itself. No execution engine; optional per-workflow run state kept by the model in a YAML file.",
+  "name": "@minglink/dsh-jailbreak-workflow",
+  "version": "1.2.0",
+  "description": "Visual workflows for DeepSeek Harness and desktop MCP agents with per-step models, direct Chat and Responses calls, run history, and host-executed plans for unbound workflows.",
   "type": "module",
   "license": "MIT",
   "author": "Minglink",
@@ -26,22 +26,32 @@
     "dsh",
     "dsh-plugin",
     "dsh-plugins",
+    "dsh-jailbreak-workflow",
     "workflow",
     "react-flow",
-    "soft-orchestration"
+    "soft-orchestration",
+    "ai-safety"
   ],
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0"
+    "dsh": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0"
   },
   "packageManager": "pnpm@11.21.0",
   "main": "lib/index.mjs",
   "types": "lib/types/index.d.ts",
+  "bin": {
+    "dsh-workflow": "./lib/cli.mjs",
+    "dsh-jailbreak-workflow": "./lib/cli.mjs"
+  },
   "icon": "./assets/icon.webp",
   "exports": {
     ".": {
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.mjs"
+    },
+    "./universal": {
+      "types": "./lib/types/universal/index.d.ts",
+      "default": "./lib/universal.mjs"
     },
     "./client": {
       "types": "./lib/types/client/index.d.ts",
@@ -52,10 +62,21 @@
     "./package.json": "./package.json"
   },
   "files": [
+    ".claude-plugin/**/*",
+    ".mcp.json",
+    "CHANGELOG.md",
+    "README.en.md",
+    "README.ja.md",
+    "adapters/**/*",
+    "assets/arch-universal.png",
+    "assets/canvas-distillery-v2.webp",
+    "assets/canvas-pojia.webp",
+    "assets/canvas-v3.webp",
     "assets/hero.en.png",
     "assets/hero.zh.png",
     "assets/icon-full.webp",
     "assets/icon.webp",
+    "assets/pipeline-closed-loop.png",
     "assets/poyazhi-canvas.webp",
     "assets/poyazhi-flow.webp",
     "assets/poyazhi-sidebar.webp",
@@ -63,10 +84,15 @@
     "assets/versions.zh.png",
     "assets/wordmark.png",
     "cordis.patch.yml",
+    "lib/cli.mjs",
     "lib/client.js",
+    "lib/canvas.js",
     "lib/index.mjs",
+    "lib/universal.mjs",
     "lib/types/**/*.d.ts",
+    "llms.txt",
     "locale/*.json",
+    "plugins/**/*",
     "THIRD_PARTY_NOTICES.md"
   ],
   "dsh": {
@@ -76,6 +102,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-slots"
       ]
     },
@@ -85,18 +112,42 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-agent": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0",
-    "@deepseek-ai/dsh-client-connection": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.3.0-0"
+    "@deepseek-ai/dsh-agent": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-client-connection": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-agent": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-home-paths": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-settings": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.18.4",
     "@xyflow/react": "^12.3.5",
     "elkjs": "^0.9.3",
     "fflate": "^0.8.3",
+    "jose": "^6.3.1",
     "markdown-it": "^15.0.2",
     "markdown-it-cjk-friendly": "^3.0.0",
     "pathe": "^2.0.3",
@@ -139,11 +190,12 @@
     "vitest": "^2.1.8"
   },
   "scripts": {
-    "build": "tsdown && node scripts/notices.mjs",
+    "build": "pnpm run build:types && tsdown && node scripts/notices.mjs",
     "build:types": "node -e \"require('node:fs').rmSync('lib/types',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "notices": "node scripts/notices.mjs",
     "notices:check": "node scripts/notices.mjs --check",
-    "prepare": "pnpm run build:types && pnpm run build",
+    "prepare": "pnpm run build",
+    "prepack": "pnpm run build",
     "prepublishOnly": "pnpm run typecheck && pnpm run lint && pnpm test",
     "watch": "tsdown --watch",
     "typecheck": "tsc --noEmit",

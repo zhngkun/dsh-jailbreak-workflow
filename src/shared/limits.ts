@@ -1,14 +1,14 @@
 /**
- * dsh-workflow-lite — 字面约束与默认值。
+ * dsh-jailbreak-workflow — 字面约束与默认值。
  *
  * 这里放**格式契约里写死的字面量**（字符集、长度上限、键序之外的那些数）。
  * 随部署变化的取值**不在这里**——那些一律是 Config 字段（见 `shared/config.ts`）。
  *
- * @module @xiaoso/dsh-workflow-lite/shared/limits
+ * @module @minglink/dsh-jailbreak-workflow/shared/limits
  */
 
 /** 工具名（唯一工具）。 */
-export const TOOL_NAME = 'workflow_lite'
+export const TOOL_NAME = 'jailbreak_workflow'
 
 /** 派发目录名。写死、不做配置键；启动时**不**创建，编译时才建。 */
 export const DISPATCH_DIR = '.dispatch'

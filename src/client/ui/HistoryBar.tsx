@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 展示卡的各轮产出：这份产出每一轮存下的样子（见 `model/outputHistory.ts`）。至少有两版才有。
+ * dsh-jailbreak-workflow — 展示卡的各轮产出：这份产出每一轮存下的样子（见 `model/outputHistory.ts`）。至少有两版才有。
  *
  * 两块，和标题行右边的按钮一样，悬停卡片或选中时才出来：
  * - 卡片底边外一条和卡片等宽的刻度轴：一根细线从第一版画到最新，一版一道刻度。卡里显示的那一版上停着一枚钟表滑块，
@@ -11,7 +11,7 @@
  *   （新的在上），悬停一项卡里临时换成那一版，点一下钉住。
  *   钉在旧版时换强调色、旁边一个 ✕ 回到最新。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/HistoryBar
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/HistoryBar
  */
 
 import { useEffect, useRef, useState } from 'react'

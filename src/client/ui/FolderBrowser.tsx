@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 左边浏览、右边预览：实例里点开一个文件夹资源，或导出成 skill 前看整个包。
+ * dsh-jailbreak-workflow — 左边浏览、右边预览：实例里点开一个文件夹资源，或导出成 skill 前看整个包。
  * 从哪读由 {@link BrowseSource} 定，这里不管背后是哪条 RPC。
  *
  * 左边是这一层的内容（目录在前）：上面一个搜索框（只筛这一层的名字，命中的字标出来），下面是面包屑和列表；
@@ -12,7 +12,7 @@
  * 动的只有 transform / opacity：换层和文件选择框一个做法——新一层读回来后，旧列表留个影子往外退、新列表从另一侧进来
  * （{@link useStage}），面包屑长出一级从前一级背后展开、缩短时收回去（{@link useTrail}）；选中块跟着光标上下滑。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/FolderBrowser
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/FolderBrowser
  */
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'

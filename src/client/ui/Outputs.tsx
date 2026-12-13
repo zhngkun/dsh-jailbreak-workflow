@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 产出文件：面板里的清单，与编辑 / 查看单个文件的模态框。
+ * dsh-jailbreak-workflow — 产出文件：面板里的清单，与编辑 / 查看单个文件的模态框。
  *
  * 清单只负责"一眼看全"：每个文件一行，路径 + 生成规则的头两行。要改哪一个就点它，
  * 在模态框里有完整的空间写路径和规则——面板那一条窄栏里塞两个输入框加一个大文本框，
@@ -8,7 +8,7 @@
  *
  * 画布卡片上的产出浮窗、步骤面板、「我的步骤」编辑器、内置步骤的只读详情，都走这里。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/Outputs
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/Outputs
  */
 
 import { useEffect, useRef, useState } from 'react'

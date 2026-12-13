@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 悬停提示：整个视图共用一个浮层。
+ * dsh-jailbreak-workflow — 悬停提示：整个视图共用一个浮层。
  *
  * 元素上写 `data-tip="…"` 就有提示，不用包组件、也不用加类名（不用原生 `title`：
  * 浏览器自带的提示样子、延迟都和插件对不上）。
@@ -14,7 +14,7 @@
  * - 亮着时指向相邻的元素（扫一排工具按钮）：提示滑到新位置、换字，不先收再弹；
  *   中途划过按钮之间的空隙，稍等一下再收，接得上下一个。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/TipLayer
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/TipLayer
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'

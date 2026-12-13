@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 会话桥：画布上的「执行」要列出同一工作区的会话、在同一工作区新建会话、
+ * dsh-jailbreak-workflow — 会话桥：画布上的「执行」要列出同一工作区的会话、在同一工作区新建会话、
  * 往选中的会话里发一句话，发完跳过去。
  *
  * 都借宿主现成的东西，不自己造：
@@ -12,7 +12,7 @@
  * 这些服务都是**可选**的：入口用 `ctx.inject` 的子上下文接上，缺了只是对应的能力用不了，视图照常。
  * 宿主的类型包不在依赖里，这里只声明用到的那几个成员。
  *
- * @module @xiaoso/dsh-workflow-lite/client/app/sessions
+ * @module @minglink/dsh-jailbreak-workflow/client/app/sessions
  */
 
 import { useSyncExternalStore } from 'react'
@@ -37,7 +37,7 @@ interface Observable<T> {
 
 interface InputSnapshot {
   draft: string
-  phase: 'plain' | 'adjudicating' | 'claimed' | 'submitting'
+  phase: 'plain' | 'adjudicating' | 'claimed' | 'submitting' | 'sending'
 }
 
 interface SessionInput {
@@ -198,7 +198,7 @@ export function createSessionBridge(): SessionBridge & {
       const list = current.sessions.list
       const stamp = (): number => list.getSnapshot().byId[session]?.updatedAt ?? 0
       const before = stamp()
-      await current.sessions.using(session, { source: 'workflowLite' }, async (reference) => {
+      await current.sessions.using(session, { source: 'jailbreakWorkflow' }, async (reference) => {
         await submitThrough(current.conversation.input.for(reference.binding.ctx), text)
         // 输入框交出去不等于宿主收到了：等会话列表里这个会话动了（宿主记下了这条消息）再放手，
         // 没在看的会话只靠这里临时持有，提前放手会把还在路上的消息一起撤掉。

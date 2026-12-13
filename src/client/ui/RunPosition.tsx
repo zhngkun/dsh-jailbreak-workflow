@@ -1,11 +1,11 @@
 /**
- * dsh-workflow-lite — 实例总览里的「执行位置」：正在执行、最后执行、下一步各是哪几步。
+ * dsh-jailbreak-workflow — 实例总览里的「执行位置」：正在执行、最后执行、下一步各是哪几步。
  *
  * 和画布卡片右上角的小标是同一份结论（`shared/runCursor.ts`，模型 `resume` 拿到的也是它）：
  * 循环里转到第几轮、从哪一步回来的，一眼能看出来。点一行到那一步。
  * 「指定」可以改下一步：勾选的步骤进草稿（状态里的 `next`），存下后模型照它接着做。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/RunPosition
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/RunPosition
  */
 
 import { useState } from 'react'

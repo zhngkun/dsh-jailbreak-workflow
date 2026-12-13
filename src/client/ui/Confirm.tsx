@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 二次确认：点了删除 / 放弃这类收不回的按钮，在按钮旁边浮出一张小卡问一句。
+ * dsh-jailbreak-workflow — 二次确认：点了删除 / 放弃这类收不回的按钮，在按钮旁边浮出一张小卡问一句。
  *
  * 不在原地换出「取消 / 确认」：那样同一行的东西会被挤开，用户正要点的地方跟着挪。
  * 小卡浮在视图根上（摆位、收起规则同 {@link useFloat}），按钮原地不动、旁边的东西也不动：
@@ -12,7 +12,7 @@
  * 用法：`const confirm = useConfirm<HTMLButtonElement>()`，触发器挂 `ref={confirm.anchorRef}`、
  * `onClick={confirm.toggle}`，再在旁边放 `{confirm.render({...})}`。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/Confirm
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/Confirm
  */
 
 import { useEffect } from 'react'

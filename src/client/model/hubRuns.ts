@@ -1,10 +1,10 @@
 /**
- * dsh-workflow-lite — 工作流中心「运行实例」页的筛选与分组：按关键字筛，按工作区分组，挑出右边显示哪一组。
+ * dsh-jailbreak-workflow — 工作流中心「运行实例」页的筛选与分组：按关键字筛，按工作区分组，挑出右边显示哪一组。
  *
  * 工作区就是实例建立时会话的 `cwd`；路径的大小写、分隔符、末尾斜杠不同也算同一个（Windows）。
  * 没记下工作区的实例归在一组（键是空串）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/model/hubRuns
+ * @module @minglink/dsh-jailbreak-workflow/client/model/hubRuns
  */
 
 import type { InstanceSummary } from '../../shared/runState.ts'

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 命名约束。
+ * dsh-jailbreak-workflow — 命名约束。
  *
  * 图名、模板名与 `node.id` **共用同一套文件名约束**（这三样都要落成文件名：
  * `workflows/<图名>.json`、`templates/**\/<名>.json`、`.dispatch/<图名>/<planId>/<id>.md`）。
@@ -8,7 +8,7 @@
  * 写成**禁止集**而不是允许集：规则是"不许有什么"，所以中文名天然可用（`修复认证` 合法）。
  *
  * 纯函数，不碰磁盘、不 import DSH 包。
- * @module @xiaoso/dsh-workflow-lite/shared/naming
+ * @module @minglink/dsh-jailbreak-workflow/shared/naming
  */
 
 import {

@@ -1,12 +1,12 @@
 /**
- * dsh-workflow-lite — 资源卡在画布上展示一项内容：哪些能展示、展示哪一项、缺省多大；
+ * dsh-jailbreak-workflow — 资源卡在画布上展示一项内容：哪些能展示、展示哪一项、缺省多大；
  * 编译计划时告诉写它的步骤「卡片里看得到多少」；工具建资源时怎么把 `display` 参数落成 `view`。
  *
  * 能展示的五类：图片、网页（HTML）、Markdown（含自定义文字）、纯文本（日志、代码、数据）、
  * 文件夹（图墙：里面的图按新旧排开，没有图时列出文件）。网址、Skill 不展示。展示设置存在资源的 `view` 里（见 `types.ts` 的 `ResourceView`）。
  * 卡片怎么画（标题行、留白、拖动取整）在 `client/model/display.ts`。
  *
- * @module @xiaoso/dsh-workflow-lite/shared/display
+ * @module @minglink/dsh-jailbreak-workflow/shared/display
  */
 
 import { type BoardCardRoom, boardCardRoom } from './board.ts'

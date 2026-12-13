@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 展示设置浮层里的「内容」一组：按展示的东西不同给不同的几项（见 {@link DisplayOptions}）。
+ * dsh-jailbreak-workflow — 展示设置浮层里的「内容」一组：按展示的东西不同给不同的几项（见 {@link DisplayOptions}）。
  *
  * - 日志、纯文本：位置（自动 / 末尾 / 开头）、只看（筛选：普通文字或正则、区分大小写、反选、前后带几行、
  *   两个现成的筛选）、错误警告着色。
@@ -8,7 +8,7 @@
  *
  * 改什么卡片当场跟着变；筛选框打字时停一下才生效（每敲一个字就去主机找一遍不值当）。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/DisplayContent
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/DisplayContent
  */
 
 import { useEffect, useRef, useState } from 'react'

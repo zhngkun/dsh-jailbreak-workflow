@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 记忆的版本：`<dataDir>/memory-versions/<id>/`。
+ * dsh-jailbreak-workflow — 记忆的版本：`<dataDir>/memory-versions/<id>/`。
  *
  * 一个版本 = `<n>.json`（元信息）+ `<n>/`（那一刻整个记忆文件夹的拷贝）：
  *
@@ -11,17 +11,18 @@
  * 内容（文件清单 + 每个文件的哈希）和已有的某个版本一样就不再存。拷贝跳过 `.git`、`node_modules` 和软链，
  * 超过导出包的上限就不存。和工作流的版本线各自独立：恢复工作流版本不动记忆。
  *
- * @module @xiaoso/dsh-workflow-lite/host/store/memoryVersions
+ * @module @minglink/dsh-jailbreak-workflow/host/store/memoryVersions
  */
 
 import { randomUUID } from 'node:crypto'
-import { copyFile, mkdir, readdir } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { MAX_MEMORY_VERSIONS, MAX_VERSION_NOTE_CODEPOINTS } from '../../shared/limits.ts'
 import type { MemoryVersionEntry } from '../../shared/memoryLib.ts'
 import { codepointLength } from '../../shared/naming.ts'
 import { fingerprint, readTree, sha256, type Tree, walkTree } from '../pack/tree.ts'
 import { readFileText, removeTree, renameDir, unlinkFile, writeFileAtomic } from './atomic.ts'
+import { IO_CONCURRENCY, isStatStable, mapLimit, sha256Text } from './concurrency.ts'
 import { readMemoryMeta, serialMemory } from './memories.ts'
 import { memoriesDir, memoryFolder, memoryVersionsDir } from './paths.ts'
 import type { Outcome } from './repository.ts'
@@ -103,6 +104,64 @@ function parseVersion(text: string, n: number): StoredMemoryVersion {
   }
 }
 
+const MAX_MEM_VERSION_CACHE = 4096
+const MAX_MEM_TREE_CACHE = 512
+
+interface CachedMemVersion {
+  mtimeMs: number
+  size: number
+  hash: string
+  version: StoredMemoryVersion
+}
+
+const memVersionCache = new Map<string, CachedMemVersion>()
+const memTreeHashCache = new Map<string, { key: string; hash: string }>()
+
+async function readCachedMemVersionFile(
+  file: string,
+  n: number,
+): Promise<StoredMemoryVersion | null> {
+  const info = await stat(file).catch(() => null)
+  if (info === null || !info.isFile()) {
+    memVersionCache.delete(file)
+    return null
+  }
+  const cached = memVersionCache.get(file)
+  if (
+    cached !== undefined &&
+    cached.version.n === n &&
+    cached.mtimeMs === info.mtimeMs &&
+    cached.size === info.size &&
+    isStatStable(info.mtimeMs)
+  ) {
+    memVersionCache.delete(file)
+    memVersionCache.set(file, cached)
+    return cached.version
+  }
+  const text = await readFileText(file)
+  if (text === null) {
+    memVersionCache.delete(file)
+    return null
+  }
+  const hash = sha256Text(text)
+  if (cached !== undefined && cached.version.n === n && cached.hash === hash) {
+    cached.mtimeMs = info.mtimeMs
+    cached.size = info.size
+    memVersionCache.delete(file)
+    memVersionCache.set(file, cached)
+    return cached.version
+  }
+  const version = parseVersion(text, n)
+  memVersionCache.delete(file)
+  memVersionCache.set(file, { mtimeMs: info.mtimeMs, size: info.size, hash, version })
+  while (memVersionCache.size > MAX_MEM_VERSION_CACHE) {
+    const oldest = memVersionCache.keys().next()
+    if (oldest.done) break
+    memVersionCache.delete(oldest.value)
+  }
+  return version
+}
+
 /** 一条记忆的全部版本，新的在前。 */
 async function readVersions(dataDir: string, id: string): Promise<StoredMemoryVersion[]> {
   const dir = memoryVersionsDir(dataDir, id)
@@ -112,15 +171,17 @@ async function readVersions(dataDir: string, id: string): Promise<StoredMemoryVe
   } catch {
     return []
   }
-  const versions: StoredMemoryVersion[] = []
+  const items: { name: string; n: number }[] = []
   for (const name of names) {
     const match = FILE_NAME.exec(name)
-    if (match === null) continue
-    const n = Number(match[1])
-    const text = await readFileText(join(dir, name))
-    if (text !== null) versions.push(parseVersion(text, n))
+    if (match !== null) items.push({ name, n: Number(match[1]) })
   }
-  return versions.sort((a, b) => b.n - a.n)
+  const loaded = await mapLimit(items, IO_CONCURRENCY, ({ name, n }) =>
+    readCachedMemVersionFile(join(dir, name), n),
+  )
+  return loaded
+    .filter((version): version is StoredMemoryVersion => version !== null)
+    .sort((a, b) => b.n - a.n)
 }
 
 /** 现在的文件夹：树和内容指纹。文件夹还没有（模型还没写过）就是空树。超了上限回 `over`。 */
@@ -128,7 +189,8 @@ async function currentTree(
   dataDir: string,
   id: string,
 ): Promise<{ tree: Tree; hash: string; over: boolean }> {
-  const tree = (await walkTree(memoryFolder(dataDir, id))) ?? {
+  const folder = memoryFolder(dataDir, id)
+  const tree = (await walkTree(folder)) ?? {
     dir: true,
     files: [],
     bytes: 0,
@@ -136,8 +198,31 @@ async function currentTree(
     over: false,
   }
   if (tree.over || !tree.dir) return { tree, hash: '', over: tree.over }
+  const now = Date.now()
+  const stable = tree.files.every(
+    (file) => file.mtimeMs !== undefined && isStatStable(file.mtimeMs, now),
+  )
+  const key = tree.files
+    .map((file) => `${file.rel}\u0000${file.bytes}\u0000${file.mtimeMs ?? ''}`)
+    .join('\n')
+  if (stable) {
+    const cached = memTreeHashCache.get(folder)
+    if (cached !== undefined && cached.key === key) {
+      memTreeHashCache.delete(folder)
+      memTreeHashCache.set(folder, cached)
+      return { tree, hash: cached.hash, over: false }
+    }
+  }
   const { files } = await readTree(tree)
-  return { tree, hash: sha256(new TextEncoder().encode(fingerprint(files))), over: false }
+  const hash = sha256(new TextEncoder().encode(fingerprint(files)))
+  memTreeHashCache.delete(folder)
+  memTreeHashCache.set(folder, { key, hash })
+  while (memTreeHashCache.size > MAX_MEM_TREE_CACHE) {
+    const oldest = memTreeHashCache.keys().next()
+    if (oldest.done) break
+    memTreeHashCache.delete(oldest.value)
+  }
+  return { tree, hash, over: false }
 }
 
 function entryOf(version: StoredMemoryVersion, currentHash: string): MemoryVersionEntry {
@@ -175,11 +260,14 @@ async function copyTree(tree: Tree, target: string): Promise<void> {
   const temp = join(dirname(target), `.tmp-${randomUUID()}`)
   try {
     await mkdir(temp, { recursive: true })
-    for (const file of tree.files) {
+    const dirs = new Set<string>([temp])
+    const pairs = tree.files.map((file) => {
       const to = join(temp, ...file.rel.split('/'))
-      await mkdir(dirname(to), { recursive: true })
-      await copyFile(file.full, to)
-    }
+      dirs.add(dirname(to))
+      return { from: file.full, to }
+    })
+    await mapLimit([...dirs], IO_CONCURRENCY, (dir) => mkdir(dir, { recursive: true }))
+    await mapLimit(pairs, IO_CONCURRENCY, ({ from, to }) => copyFile(from, to))
     await renameDir(temp, target)
   } catch (error) {
     await removeTree(temp).catch(() => undefined)
@@ -214,7 +302,9 @@ async function saveLocked(
     // 到了上限先删最旧的。
     for (const old of versions.slice(MAX_MEMORY_VERSIONS - 1)) {
       await removeTree(join(dir, String(old.n)))
-      await unlinkFile(join(dir, `${old.n}.json`))
+      const oldMeta = join(dir, `${old.n}.json`)
+      await unlinkFile(oldMeta)
+      memVersionCache.delete(oldMeta)
     }
     const n = (versions[0]?.n ?? 0) + 1
     await removeTree(join(dir, String(n)))
@@ -228,7 +318,9 @@ async function saveLocked(
       files: current.tree.files.length,
       bytes: current.tree.bytes,
     }
-    await writeFileAtomic(join(dir, `${n}.json`), versionText(version))
+    const metaFile = join(dir, `${n}.json`)
+    await writeFileAtomic(metaFile, versionText(version))
+    memVersionCache.delete(metaFile)
     return { ok: true, result: entryOf(version, current.hash) }
   } catch (error) {
     return ioError('存记忆版本', error)
@@ -276,6 +368,7 @@ export async function restoreMemoryVersion(
         if ((error as { code?: string }).code !== 'ENOENT') throw error
       })
       await renameDir(fresh, folder)
+      memTreeHashCache.delete(folder)
       await removeTree(old)
     } catch (error) {
       await removeTree(fresh).catch(() => undefined)
@@ -303,8 +396,10 @@ export async function noteMemoryVersion(
       return fail('not_found', `记忆 ${id} 没有 v${n}（或者它坏了）`)
     }
     const next = { ...version, note }
+    const metaFile = join(memoryVersionsDir(dataDir, id), `${n}.json`)
     try {
-      await writeFileAtomic(join(memoryVersionsDir(dataDir, id), `${n}.json`), versionText(next))
+      await writeFileAtomic(metaFile, versionText(next))
+      memVersionCache.delete(metaFile)
     } catch (error) {
       return ioError('改版本说明', error)
     }
@@ -328,7 +423,9 @@ export async function deleteMemoryVersion(
     }
     try {
       await removeTree(join(dir, String(n)))
-      await unlinkFile(join(dir, `${n}.json`))
+      const metaFile = join(dir, `${n}.json`)
+      await unlinkFile(metaFile)
+      memVersionCache.delete(metaFile)
     } catch (error) {
       return ioError('删记忆版本', error)
     }

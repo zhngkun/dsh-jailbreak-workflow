@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 版本列表的一行：「v3 · 说明 · 时间 · 步骤数 · 当前」。
+ * dsh-jailbreak-workflow — 版本列表的一行：「v3 · 说明 · 时间 · 步骤数 · 当前」。
  *
  * - 点这一行展开「切到这一版会有哪些变化」（和磁盘上现在的内容比）：箭头转过来、变化一条条浮出，
  *   下面的行滑下去让位（`VersionList` 的 useResizeFlip）；收起时下面的行滑回来；
@@ -8,7 +8,7 @@
  *
  * 记忆的版本也用这一行：展开的那块换成「查看这一版的文件」（`onView`），第二行写文件数和大小。
  *
- * @module @xiaoso/dsh-workflow-lite/client/ui/VersionRow
+ * @module @minglink/dsh-jailbreak-workflow/client/ui/VersionRow
  */
 
 import { useEffect, useRef, useState } from 'react'
